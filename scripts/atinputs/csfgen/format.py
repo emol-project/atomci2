@@ -144,8 +144,8 @@ def _card_templates(table):
     """CARDX(kind): 62-char, right-justified virtual-orbital label strip
     for that kind (src/atgen.f:377-395). CARDY: the fixed 20-slot
     continuation template (labels 30..11), shared by every kind that needs
-    it (NORBT>20 -- not exercised by this generator's current test cases; ported
-    from source but with lower confidence than the rest of this module)."""
+    it (NORBT>20): such a kind's CARDX holds only its labels above 30, and
+    the excitation cards put CARDY on the line below it."""
     cardx = {}
     for kind in table.kind_order:
         nx0 = table.norbt.get(kind, 0)
@@ -224,9 +224,24 @@ def _inner_print(config, table, valence_idx, card):
     card.lset(2)
 
 
-def _print_virtual_label(card, cardx, table, shell_index, star_count):
+def _has_continuation(table, kind):
+    """NCARD(kind) > 0 in src/atgen.f: more than 20 virtual orbitals."""
+    return table.norbt.get(kind, 0) > 20
+
+
+def _print_virtual_label(card, cardx, cardy, table, shell_index, star_count, part='all'):
+    """One virtual-orbital card. A kind with more than 20 virtual orbitals
+    takes two lines: CARDX (labels above 30), then CARDY (labels 30..11)
+    in front of the kind letter. part='high' / 'low' writes only the CARDX /
+    only the CARDY half (the split pair of _second_order_space)."""
     shell = table.shells[shell_index]
-    card.putc(cardx[shell.kind], 62)
+    wide = _has_continuation(table, shell.kind)
+    if part != 'low':
+        card.putc(cardx[shell.kind], 62)
+    if wide and part == 'all':
+        card.lset(1)
+    if wide and part != 'high':
+        card.putc(cardy, 62)
     card.putc(shell.kind, 1)
     card.putc(f'* {star_count}', 3)
     card.cset(68)
@@ -234,7 +249,7 @@ def _print_virtual_label(card, cardx, table, shell_index, star_count):
     card.lset(1)
 
 
-def _first_order_space(configs, table, cardx, valence_idx, nacte, sgshl, card):
+def _first_order_space(configs, table, cardx, cardy, valence_idx, nacte, sgshl, card):
     card.putc('" FIRST ORDER SPACE   ', 22)
     card.lset(1)
     for cfg in configs:
@@ -244,11 +259,11 @@ def _first_order_space(configs, table, cardx, valence_idx, nacte, sgshl, card):
             continue
         outer_idx = next(i for i, s in enumerate(table.shells)
                           if s.is_virtual and cfg.occ[i] == 1)
-        _print_virtual_label(card, cardx, table, outer_idx, 1)
+        _print_virtual_label(card, cardx, cardy, table, outer_idx, 1)
         _inner_print(cfg, table, valence_idx, card)
 
 
-def _second_order_space(configs, table, cardx, valence_idx, nacte, sgshl, card):
+def _second_order_space(configs, table, cardx, cardy, valence_idx, nacte, sgshl, card):
     # src/atgen.f label 1176: an extra IQLSET(1) precedes this heading only
     # (FIRST ORDER SPACE's heading has no such extra flush) -- on top of
     # the last FIRST-ORDER record's own blank line, this produces two
@@ -267,14 +282,29 @@ def _second_order_space(configs, table, cardx, valence_idx, nacte, sgshl, card):
         doubles = [i for i in virtual_idx if cfg.occ[i] == 2]
         if doubles:
             (i,) = doubles
-            _print_virtual_label(card, cardx, table, i, 2)
+            _print_virtual_label(card, cardx, cardy, table, i, 2)
             _inner_print(cfg, table, valence_idx, card)
-            _print_virtual_label(card, cardx, table, i, 1)
-            _print_virtual_label(card, cardx, table, i, 1)
+            _print_virtual_label(card, cardx, cardy, table, i, 1)
+            _print_virtual_label(card, cardx, cardy, table, i, 1)
+            _inner_print(cfg, table, valence_idx, card)
+        elif (len(singles) == 2
+              and all(_has_continuation(table, table.shells[i].kind) for i in singles)
+              and table.norbt[table.shells[singles[0]].kind]
+              * table.norbt[table.shells[singles[1]].kind] > 800):
+            # src/atgen.f label 1200 (NCARD(ISYM)*NX0 > 800): both kinds have
+            # continuation cards and the pair is too large for one record, so
+            # it is written as two -- the second kind's labels above 30, then
+            # its labels 30..11, each with all of the first kind.
+            i, j = singles
+            _print_virtual_label(card, cardx, cardy, table, i, 1)
+            _print_virtual_label(card, cardx, cardy, table, j, 1, part='high')
+            _inner_print(cfg, table, valence_idx, card)
+            _print_virtual_label(card, cardx, cardy, table, i, 1)
+            _print_virtual_label(card, cardx, cardy, table, j, 1, part='low')
             _inner_print(cfg, table, valence_idx, card)
         else:
             for i in singles:
-                _print_virtual_label(card, cardx, table, i, 1)
+                _print_virtual_label(card, cardx, cardy, table, i, 1)
             _inner_print(cfg, table, valence_idx, card)
 
 
@@ -289,7 +319,7 @@ def generate_csf_text(table, closed_shell_text, references, singles_table, all_c
     sgshl: constants.ATG_SGSHL_DEFAULT normally.
     Returns the full CSF file text."""
     card = Card()
-    cardx, _cardy = _card_templates(table)
+    cardx, cardy = _card_templates(table)
     valence_idx = _valence_indices(table)
     nrefn = len(references)
     nscon = len(singles_table)
@@ -318,12 +348,12 @@ def generate_csf_text(table, closed_shell_text, references, singles_table, all_c
     if sgshl < -99:
         return _terminator(card)
 
-    _first_order_space(all_configs[nrefn:], table, cardx, valence_idx, nacte, sgshl, card)
+    _first_order_space(all_configs[nrefn:], table, cardx, cardy, valence_idx, nacte, sgshl, card)
 
     if sgshl < -9:
         return _terminator(card)
 
-    _second_order_space(all_configs[nscon:], table, cardx, valence_idx, nacte, sgshl, card)
+    _second_order_space(all_configs[nscon:], table, cardx, cardy, valence_idx, nacte, sgshl, card)
 
     return _terminator(card)
 

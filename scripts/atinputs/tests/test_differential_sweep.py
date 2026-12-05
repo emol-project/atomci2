@@ -284,10 +284,27 @@ FIXED_FINDING_CASES = {
 }
 
 
+# More than 20 virtual orbitals in a kind (NORBT>20): the excitation cards
+# take a continuation line (CARDY, labels 30..11) below CARDX. The Python
+# port once built CARDY and never wrote it, so only the labels above 30
+# reached the CSF file -- found as a CISD energy that rose when virtual
+# orbitals were added.
+CONTINUATION_CASES = {
+    # one wide kind, exactly at the threshold
+    'outer_21s': case('o21.csf', '1S', '2S,2P', '21S,5P,3D', ['2S*2 2P*1']),
+    # two wide kinds, NORBT product below 800: one record per pair
+    'outer_22s_25p': case('o2225.csf', '1S', '2S,2P', '22S,25P,3D', ['2S*2 2P*1']),
+    # two wide kinds, NORBT product above 800: the pair is split in two records
+    'outer_29s_29p': case('o2929.csf', '1S', '2S,2P', '29S,29P,3D', ['2S*2 2P*1']),
+    # the 40-label limit of CHARX
+    'outer_40s_21d': case('o4021.csf', '1S', '2S,2P', '40S,5P,21D', ['2S*2 2P*1']),
+}
+
+
 # All cases above are confirmed to match byte-for-byte against native
 # atgen; combined here so one parametrized test covers all of them.
 ALL_MATCHING_CASES = {**CASES, **GHI_CASES, **KLM_CASES, **MANY_SHELLS_CASES,
-                       **FIXED_FINDING_CASES}
+                       **FIXED_FINDING_CASES, **CONTINUATION_CASES}
 
 
 # --- Gap == explicit-zero equivalence ---------------------------------------

@@ -1,5 +1,30 @@
 # Changes
 
+## 1.1.1
+
+One correction, in the input generator `atinputs` (`atinpgen`). The Fortran
+ATOMCI, the C tools and `heff/` are as in 1.1.0.
+
+### Corrected
+
+- **The CSF list of `atinputs` left out virtual orbitals** when one symmetry
+  had more than 20 of them. The Fortran `atgen` then writes the orbital labels
+  of an excitation on two lines; the Python generator wrote only the first,
+  with the labels above 30. ATOMCI read the list without an error and ran a
+  CI without the other virtual orbitals of that symmetry, so its energy was
+  too high. The case found: Lu, all electrons, CISD; a 21st virtual s orbital
+  raised the energy by 3.7 × 10⁻³ hartree.
+  1.0.0 and 1.1.0 have the fault: a calculation whose CSF list was made with
+  `atinputs` and has 21 or more virtual orbitals in one symmetry should be
+  repeated. Lists with at most 20 virtual orbitals in every symmetry are not
+  affected, nor are lists made with the Fortran `atgen`, nor the C tools
+  (`acatsp`, `acfs`).
+  The generator now writes both lines, and splits the record of two such
+  symmetries as `atgen` does. Four new cases of
+  `scripts/atinputs/tests/test_differential_sweep.py` compare with `atgen`
+  byte for byte. More than 40 virtual orbitals in one symmetry are beyond
+  `atgen` itself; both generators stop there.
+
 ## 1.1.0
 
 The Fortran ATOMCI and `heff/` are as in 1.0.0. All changes are in the C
