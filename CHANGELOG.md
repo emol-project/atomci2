@@ -1,5 +1,41 @@
 # Changes
 
+## 1.1.2
+
+`acfs` and `acterms` check the configuration list. Nothing else is changed;
+standard output and the results of lists that pass are as in 1.1.1.
+
+### Corrected
+
+- **A configuration list with different numbers of electrons was accepted
+  without a message.** A closed shell of the tape that a line does not list is
+  added full (manual, section 3). So a configuration that empties a closed
+  shell must list it as `position*0`; a line that left it out had two (or
+  4l+2) electrons too many and did not interact with the rest, and the CI ran
+  as if the line were not there. The case reported: N ⁴S, SD-CI with 1s
+  correlated, 112 configurations of which 20 have 1s empty; with 1s left out
+  of those lines the energy was 4.8 × 10⁻³ hartree too high and A(¹⁴N) −11.11
+  instead of −12.47 MHz.
+  Every line must now have the same number of electrons; the tools stop at
+  the first line that does not, with its number and the two counts. They
+  also stop at a position outside the orbital list of the tape (it was
+  ignored), at more electrons than the shell holds, and at a position listed
+  twice (the last one counted).
+  A calculation of 1.1.1 or earlier whose list excites electrons out of a
+  closed shell of the tape should be looked at: if a line with that shell
+  empty does not list it, the result is that of the list without the line.
+  With the new version such a list stops.
+
+### New
+
+- `acfs` prints on standard error how it read the list, in two lines: the
+  number of electrons, and for each closed shell of the tape the number of
+  lines it was added to. If all lines agree but not with `ITNEL` of the tape,
+  it runs and adds a line `acfs: note:` (another ion on the same orbitals, or
+  a single line that left out a closed shell).
+- The manual, section 3: how to write an excitation out of a closed shell of
+  the tape, with an example.
+
 ## 1.1.1
 
 One correction, in the input generator `atinputs` (`atinpgen`). The Fortran

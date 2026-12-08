@@ -116,8 +116,30 @@ int ac_ci_from_configs(ac_ci *ci, const ac_cfptab *t, const ac_ints *ints,
         return -1;
     ac_csflist all;
     ac_csflist_init(&all);
-    int cap = 0;
+    int cap = 0, nel0 = 0;
     for (int c = 0; c < ncfg; c++) {
+        /* what is listed must be orbitals of the tape, each once, with an
+           occupation its shell can hold: a position outside the list would
+           be dropped below without a word */
+        for (int i = 0; i < nocc[c]; i++) {
+            int s = seq[c][i];
+            if (s < 1 || s > h->nwt) {
+                ac_csflist_free(&all);
+                return fail(err, errlen, "configuration %d (counted from 1): position %d is not in the "
+                            "orbital list of the tape (1 to %d)", c + 1, s, h->nwt);
+            }
+            if (occ[c][i] < 0 || occ[c][i] > 4 * ci->lorb[s] + 2) {
+                ac_csflist_free(&all);
+                return fail(err, errlen, "configuration %d (counted from 1): %d electrons at position %d, "
+                            "whose shell holds 0 to %d", c + 1, occ[c][i], s, 4 * ci->lorb[s] + 2);
+            }
+            for (int j = 0; j < i; j++)
+                if (seq[c][j] == s) {
+                    ac_csflist_free(&all);
+                    return fail(err, errlen, "configuration %d (counted from 1) lists position %d twice",
+                                c + 1, s);
+                }
+        }
         /* slots: the listed orbitals and the default closed shells, in
            sequence order */
         int sseq[AC_CSF_MAXSH], sl[AC_CSF_MAXSH], socc[AC_CSF_MAXSH], n = 0;
@@ -138,6 +160,22 @@ int ac_ci_from_configs(ac_ci *ci, const ac_cfptab *t, const ac_ints *ints,
             sl[n] = ci->lorb[s];
             socc[n] = k >= 0 ? occ[c][k] : 4 * ci->lorb[s] + 2;
             n++;
+        }
+        /* one CI, one number of electrons. A default closed shell that a
+           line does not list is added full, so a line that means it empty
+           and leaves it out has two (or 4l+2) electrons too many; such a
+           configuration does not interact with the others and the CI would
+           run without it, with no sign of it in the output. */
+        int nel = 0;
+        for (int i = 0; i < n; i++)
+            nel += socc[i];
+        if (c == 0)
+            nel0 = nel;
+        else if (nel != nel0) {
+            ac_csflist_free(&all);
+            return fail(err, errlen, "configuration %d (counted from 1) has %d electrons, configuration 1 "
+                        "has %d. The closed shells of the tape are added, full, to a line that does not "
+                        "list them: write an empty one as position*0", c + 1, nel, nel0);
         }
         int before = all.len;
         if (ac_csfgen(t, n, sl, socc, &all) < 0) {

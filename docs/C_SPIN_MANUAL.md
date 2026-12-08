@@ -120,6 +120,32 @@ are two lines, `14*1 15*10` and `14*2 15*9`. The tape's default closed
 shells are added when not listed. Positions 1 to 13 are the correlating
 orbitals (named `11S` and so on).
 
+**A closed shell of the tape that a line does not list is added full.** To
+excite out of it, list it with what is left in it: with the 3p of the tape
+above (position 20), 3p⁵ 3d² 4s² is `14*2 15*2 20*5`, and a configuration
+with the 3p empty needs `20*0`. Leaving the position out gives 3p⁶ and six
+electrons too many. Every line must have the same number of electrons;
+acfs (and acterms) stop with a message at the first line that does not.
+They also stop at a position outside the orbital list, at more electrons
+than the shell holds, and at a position listed twice.
+
+acfs prints on standard error how it read the list:
+
+```
+acfs: 112 configurations, 7 electrons each (ITNEL of the tape: 7)
+acfs: closed shells of the tape, added full where a line does not list them: position 10 (1:1) in 0 of 112 lines
+```
+
+This is N ⁴S with 1s correlated: every line lists the closed 1s (position
+10, `1:1` as in `NWTN`) with 2, 1 or 0 electrons, so it was added to none.
+"in 112 of 112 lines" would mean that no line excites out of it. If all lines agree but their number of electrons
+is not the `ITNEL` of the tape, acfs runs and adds a line that begins
+`acfs: note:`: that is right for another ion on the same orbitals, and
+wrong if a single line left out a closed shell it meant empty.
+(Before this check, 1.1.1 and earlier, such a list ran without a message;
+the configurations with too many electrons do not interact with the others,
+so the CI was that of the list without them.)
+
 acfs uses the tape's integrals (h, R^k). From the basis and MO coefficients
 it also computes ζ, ⟨r^p⟩, mass velocity and the like by numerical
 quadrature (`ac_radial`).

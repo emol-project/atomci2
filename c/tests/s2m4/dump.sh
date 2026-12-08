@@ -31,6 +31,9 @@
 #      (AC_DAV_PART_DENSE=0);
 #   6. the large list: all 558 configurations are read (11174 CSFs; its lowest LS level
 #      is below that of the medium list, which it contains).
+# and here, without numpy:
+#   7. the list is checked: every line has the same number of electrons (an empty closed
+#      shell must be written 33*0), positions and occupations are possible.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
@@ -94,5 +97,43 @@ AC_LSJ_DENSE=1 acfs "$b" 3 noso dav=0                         > "$tmp/b10.out"
 AC_TIME=1 AC_DAV_PART_DENSE=0 AC_LSJ_SPARSE=1 acfs "$b" 3 noso dav=100 > "$tmp/b11.out" 2> "$tmp/b11.err"
 AC_TIME=1 AC_DAV_PART_DENSE=0 AC_LSJ_DENSE=1  acfs "$b" 3 noso dav=100 > "$tmp/b12.out" 2> "$tmp/b12.err"
 AC_LSJ_SPARSE=1 acfs "$tmp/big" 1 ls dump="$tmp/c1"           > "$tmp/c1.out"
+
+# 7. the list is checked. A default closed shell that a line does not list is added full, so
+#    1s0 written without 1s is 1s2 and has two electrons too many: such a list used to run,
+#    without that configuration in effect and without a word. Now it is refused; with 33*0
+#    it runs and lowers the level. Also refused: a position outside the tape's orbital list,
+#    more electrons than the shell holds, a position listed twice. One configuration alone
+#    with another number of electrons than the tape runs, with a note.
+refuse() { # what the message must hold, the lines of the list
+    local want=$1; shift
+    printf '%s\n' "$@" > "$tmp/bad"
+    if acfs "$tmp/bad" 1 noso > /dev/null 2> "$tmp/bad.err"; then
+        echo "dump.sh: this list must be refused: $*"; exit 1
+    fi
+    grep -q "$want" "$tmp/bad.err" || { echo "dump.sh: expected '$want' for: $*"; cat "$tmp/bad.err"; exit 1; }
+}
+refuse 'configuration 2 (counted from 1) has 7 electrons, configuration 1 has 5' "34*2 35*1" "1*2 34*2 35*1"
+refuse 'position 36 is not in the orbital list' "34*2 35*1" "36*2 34*2 35*1 33*0"
+refuse '3 electrons at position 34' "34*3 35*1 33*1"
+refuse 'lists position 1 twice' "34*2 35*1" "1*1 1*1 34*2 35*1 33*0"
+printf '%s\n' "34*2 35*1"                        > "$tmp/one"
+printf '%s\n' "34*2 35*1" "1*2 34*2 35*1 33*0"   > "$tmp/two"
+printf '%s\n' "1*2 34*2 35*1"                    > "$tmp/seven"
+acfs "$tmp/one" 1 noso   > "$tmp/n1.out" 2> "$tmp/n1.err"
+acfs "$tmp/two" 1 noso   > "$tmp/n2.out" 2> "$tmp/n2.err"
+acfs "$tmp/seven" 1 noso > "$tmp/n7.out" 2> "$tmp/n7.err"
+e1=$(awk '$1 ~ /^[0-9]+\/2$/ && $2 == 1 {print $3; exit}' "$tmp/n1.out")
+e2=$(awk '$1 ~ /^[0-9]+\/2$/ && $2 == 1 {print $3; exit}' "$tmp/n2.out")
+awk -v a="$e1" -v b="$e2" 'BEGIN { exit !(a != "" && b != "" && b < a - 1e-6) }' ||
+    { echo "dump.sh: 1s0 written as 33*0 must lower the level: $e1 -> $e2"; exit 1; }
+if grep -q 'note:' "$tmp/n1.err" "$tmp/n2.err"; then echo "dump.sh: a correct list must give no note"; cat "$tmp/n1.err" "$tmp/n2.err"; exit 1; fi
+# what the list was read as, on standard error: the electrons, and the lines the closed 1s was added to
+grep -q '^acfs: 2 configurations, 5 electrons each (ITNEL of the tape: 5)$' "$tmp/n2.err" &&
+    grep -q 'position 33 (1:1) in 1 of 2 lines$' "$tmp/n2.err" &&
+    grep -q 'position 33 (1:1) in 1 of 1 lines$' "$tmp/n1.err" ||
+    { echo "dump.sh: the summary of the list on standard error is not as expected"; cat "$tmp/n1.err" "$tmp/n2.err"; exit 1; }
+grep -q 'note: the configurations have 7 electrons; the tape was written for 5' "$tmp/n7.err" ||
+    { echo "dump.sh: one configuration with 7 electrons on the tape of 5 must give a note"; exit 1; }
+echo "   the list is checked: electrons of every line, positions, occupations ($e1 -> $e2 with 1s0 as 33*0)"
 
 "$py" "$here/dump_check.py" "$tmp"

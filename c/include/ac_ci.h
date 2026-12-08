@@ -84,6 +84,11 @@ int ac_ci_from_nfte(ac_ci *ci, const ac_cfptab *t, const ac_ints *ints,
    sequence numbers) holding occ[c][i] electrons; default closed shells not
    listed are added with 4l+2 electrons. Slots are coupled in sequence
    order. */
+/* (ac_ci_from_configs fails, with a message, on a list whose configurations
+   do not all have the same number of electrons once the default closed
+   shells are added, on a sequence number outside 1..nwt or listed twice, and
+   on an occupation the shell cannot hold. An empty default closed shell
+   must be listed with occupation 0.) */
 int ac_ci_from_configs(ac_ci *ci, const ac_cfptab *t, const ac_ints *ints,
                        const ac_nfte_head *h, int ncfg, const int *nocc,
                        const int (*seq)[AC_CSF_MAXSH], const int (*occ)[AC_CSF_MAXSH],

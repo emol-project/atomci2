@@ -644,6 +644,41 @@ int main(int argc, char **argv)
         fprintf(stderr, "acfs: %s\n", err);
         return 1;
     }
+    /* All configurations have the same number of electrons (checked above).
+       If it is not that of the tape, say so: the list may be meant for
+       another ion on the same orbitals, or a closed shell of the tape was
+       left out of the lines where it is meant empty and was added full. */
+    if (ci.ncsf > 0) {
+        int nel = 0;
+        for (int k = 1; k <= ci.csf[0].c.nsh; k++)
+            nel += ci.csf[0].c.nel[k];
+        /* what the list was read as, on standard error (standard output is
+           read by other programs): the electrons, and for each closed shell
+           of the tape the lines it was added to. A list that means a closed
+           shell empty somewhere and never lists it shows here as "added to
+           all lines". */
+        fprintf(stderr, "acfs: %d configurations, %d electrons each (ITNEL of the tape: %d)\n",
+                ncfg, nel, h.itnel);
+        if (h.nwf > 0) {
+            fprintf(stderr, "acfs: closed shells of the tape, added full where a line does not list them:");
+            for (int j = 0; j < h.nwf; j++) {
+                int s = h.nwtc[j], added = ncfg;
+                for (int c = 0; c < ncfg; c++)
+                    for (int i = 0; i < nocc[c]; i++)
+                        if (seq[c][i] == s) {
+                            added--;
+                            break;
+                        }
+                fprintf(stderr, "%s position %d (%d:%d) in %d of %d lines", j ? "," : "", s,
+                        h.nwtn[s - 1] / 256, h.nwtn[s - 1] % 256, added, ncfg);
+            }
+            fprintf(stderr, "\n");
+        }
+        if (nel != h.itnel)
+            fprintf(stderr, "acfs: note: the configurations have %d electrons; the tape was written for "
+                    "%d (ITNEL). Closed shells of the tape that a line does not list are added full; "
+                    "an empty one is written position*0\n", nel, h.itnel);
+    }
     ac_rgrid g;
     ac_radial rad;
     if (ac_rgrid_init(&g, AC_RGRID_RMIN, AC_RGRID_RMAX, AC_RGRID_H) || ac_radial_build(&rad, &bas, &g, err, sizeof err)) {
