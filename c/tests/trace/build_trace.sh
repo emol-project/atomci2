@@ -19,7 +19,9 @@ wrapped="xwig6j_ xwig9x_ xcfp_ shms_ smat_ isqt_"
 
 rm -rf "$build"
 mkdir -p "$build"
-cp -r "$repo/src/." "$build/"
+# -p: src/ may hold objects of an earlier build; with the times kept, make
+# rebuilds those that are older than their source
+cp -rp "$repo/src/." "$build/"
 cd "$build"
 
 echo "== make all"

@@ -516,7 +516,7 @@
      /* CALC FOR 1->NL(1)-1
      HSC(0) = %S ; HRC(0) = %S;
      DO FOR NSH = 1, NL(1) - 1  ;
-        IF NHWN(NSH) ^= NHWN(NSH) ! FN  (NSH) ^= GN  (NSH) ! --
+        IF NHVN(NSH) ^= NHWN(NSH) ! FN  (NSH) ^= GN  (NSH) ! --
            FSC (NSH) ^= GSC (NSH) ! FRC (NSH) ^= GRC (NSH)   --
            THEN ( FACTOR = 0.0D0 ; RETURN )
         HSC(NSH) = %S ; HRC(NSH) = %S;

@@ -288,6 +288,14 @@ Environment variables:
   them from memory when it runs short. The results are the same. The
   directory must be on a disk with room for them (at 3×10⁵ CSFs about 26 GB
   each).
+  With `ls` (acfs) the Hamiltonian matrix goes to the file instead, its rows
+  kept together by total (S, L): each (S, L) block reads its own rows from
+  the file, once for every Davidson iteration, and the rest is not in
+  memory. Written parts leave the memory of the program as the file fills.
+  The levels and the files of `dump=` are the same. A line on stderr gives
+  the size of the file, and after the LS levels the time, what was read from
+  the disk and the highest memory so far. The file is unnamed and is gone
+  when the program ends.
 - `AC_DAV_NOCHECK`: skips the check for levels missed by Davidson (4.9).
 - `AC_BP_BLOCK`: the Hamiltonian, `so2`, `ss`, `gc2e` and `oz2e` are computed for the CSFs of two
   configurations together, at most this many CSFs of a configuration at a

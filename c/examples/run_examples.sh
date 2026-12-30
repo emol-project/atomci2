@@ -13,7 +13,9 @@
 #
 #   ./run_examples.sh [name ...]       run and compare every number with the
 #                                      shipped output (relative 1e-7,
-#                                      absolute 1e-9; text exactly). The
+#                                      absolute 1e-9; text exactly, also
+#                                      the text after a number, as in
+#                                      "1.5e-02,"). The
 #                                      magnitudes are compared: the sign of a
 #                                      matrix element between two levels
 #                                      follows the phases of their
@@ -24,6 +26,7 @@
 #   CBUILD        the C tools (default ../build)
 #   ATOMCI_HOME   the installed Fortran ATOMCI, for prep.sh (make install)
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd prints the directory and $(cd ... && pwd) gets two lines
 here=$(cd "$(dirname "$0")" && pwd)
 CBUILD=${CBUILD:-$(cd "$here/../build" && pwd)}
 export CBUILD
@@ -49,7 +52,8 @@ for name in $names; do
         # shellcheck disable=SC2086
         (cd "$w" && "$CBUILD/$tool" $args) > "$tmp/$out" 2> "$tmp/$out.err" ||
             { echo "$name/$out: $tool failed"; sed 's/^/    /' "$tmp/$out.err"; status=1; continue; }
-        t=$(echo "$(date +%s.%N) - $start" | bc)
+        # awk, not bc (not in a minimal install); on macOS %N is not expanded and awk reads whole seconds
+        t=$(awk -v a="$start" -v b="$(date +%s.%N)" 'BEGIN { printf "%.3f", b - a }')
         if [ -n "${REF:-}" ]; then
             cp "$tmp/$out" "$d/$out"
             printf '%s/%s: written (%.1f s)\n' "$name" "$out" "$t"
@@ -57,7 +61,9 @@ for name in $names; do
         fi
         # compare token by token: numbers within the tolerance, text exactly
         if awk -v f="$tmp/$out" '
-            function isnum(x) { return x ~ /^[-+]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][-+]?[0-9]+)?$/ }
+            # the number at the start of a token, and the text after it (a
+            # trailing "," or ")", say), which must then agree exactly
+            function lead(x) { return match(x, /^[-+]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][-+]?[0-9]+)?/) ? RLENGTH : 0 }
             function abs(x) { return x < 0 ? -x : x }
             { ref[NR] = $0 }
             END {
@@ -69,8 +75,10 @@ for name in $names; do
                     if (na != nb) { print "    line " n " differs:\n    < " ref[n] "\n    > " line; bad = 1; continue }
                     for (i = 1; i <= na; i++) {
                         if (a[i] == b[i]) continue
-                        if (isnum(a[i]) && isnum(b[i])) {
-                            d = abs(abs(a[i]) - abs(b[i])); s = abs(a[i]) > abs(b[i]) ? abs(a[i]) : abs(b[i])
+                        la = lead(a[i]); lb = lead(b[i])
+                        if (la && lb && substr(a[i], la + 1) == substr(b[i], lb + 1)) {
+                            x = substr(a[i], 1, la) + 0; y = substr(b[i], 1, lb) + 0
+                            d = abs(abs(x) - abs(y)); s = abs(x) > abs(y) ? abs(x) : abs(y)
                             if (d <= 1e-9 || d <= 1e-7 * s) continue
                         }
                         print "    line " n " field " i ": " a[i] " -> " b[i]; bad = 1

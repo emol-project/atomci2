@@ -35,14 +35,16 @@ typedef struct {
    (at, left: the free part of the current piece of each label; next: the
    size of its next piece), because a J block reads the rows of some labels
    and a disk reads fast only what lies together. map is NULL without a
-   file. */
+   file. release: a piece that is full leaves the memory of the program
+   (plen: the size of the current piece of each label); the file keeps it. */
 typedef struct {
     char *map;
     size_t maplen, mapalloc, mapused;
     int fd;
     int nlab;
+    int release;
     char **at;
-    size_t *left, *next;
+    size_t *left, *next, *plen;
 } ac_lsj_file;
 
 /* the nonzero elements with j >= i of an n x n matrix, row by row: row i
@@ -70,10 +72,11 @@ typedef struct {
        elements with j < i follow from the symmetry (ac_lsj.c) */
     int sparse;
     ac_lsj_rows sh, sw, sw2;
-    ac_lsj_file wfile; /* AC_LSJ_DISK: the rows of sw and sw2 */
+    ac_lsj_file wfile; /* AC_LSJ_DISK: the rows of sw and sw2 (of sh for the LS levels) */
     /* sparse with w or w2: what a J block needs to know of their rows before
        it reads them (they may be in a file). glab[i] is the number of the
-       total (S, L) of CSF i among the nglab different ones; wcnt[i * nglab +
+       total (S, L) of CSF i among the nglab different ones (also there when
+       the rows of sh are in a file); wcnt[i * nglab +
        y] the number of columns j > i with glab[j] = y in which row i has an
        element of w or of w2; wdiag[i] and wdiag[n + i] the diagonal elements
        of w and w2 (0 when there is none). NULL otherwise. */

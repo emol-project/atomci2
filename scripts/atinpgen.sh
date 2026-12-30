@@ -9,6 +9,7 @@
 # `PYTHONPATH=/path/to/atomci/scripts python3 -m atinputs ...`
 # (see docs/ATINPUTS_PY.md).
 
+unset CDPATH  # with CDPATH set, cd prints the directory and $(cd ... && pwd) gets two lines
 bindir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 export PYTHONPATH="$bindir/../lib${PYTHONPATH:+:$PYTHONPATH}"
 exec python3 -m atinputs "$@"

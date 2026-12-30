@@ -9,6 +9,7 @@
 # Prints one line per calculation: OK or FAIL, the expected and the
 # computed energies. Exit status 0 when every calculation is OK.
 set -u
+unset CDPATH  # with CDPATH set, cd prints the directory and $(cd ... && pwd) gets two lines
 here=$(cd "$(dirname "$0")" && pwd)
 : "${ATOMCI_HOME:?set ATOMCI_HOME to the installed ATOMCI (make install)}"
 root=${INP_WORK:-$here/work}

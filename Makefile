@@ -64,6 +64,11 @@ install: all
 	cp src/atomci src/atgen src/fpl $(prefix)/bin
 	cp scripts/atomci.sh $(prefix)/bin
 	cp scripts/atinpgen.sh $(prefix)/bin/atinpgen
+	cp scripts/cahf/cahf.py $(prefix)/bin/cahf
+	cp scripts/cahf/atomci_id.py $(prefix)/bin/atomci_id
+	cp scripts/cahf/bse2atomci.py $(prefix)/bin/bse2atomci
+	cp scripts/acorb/acorb.py $(prefix)/bin/acorb.py
+	chmod +x $(prefix)/bin/cahf $(prefix)/bin/atomci_id $(prefix)/bin/bse2atomci $(prefix)/bin/acorb.py
 	chmod +x $(prefix)/bin/atinpgen
 	rm -rf $(prefix)/lib/atinputs
 	cp -r scripts/atinputs $(prefix)/lib/atinputs

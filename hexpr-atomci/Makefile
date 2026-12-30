@@ -41,8 +41,15 @@ $(ALIB): $(OBJS)
 	rm -f $@
 	ar rcs $@ $^
 
+# the library's own name: -soname for GNU ld, -install_name for the macOS linker
+ifeq ($(shell uname -s),Darwin)
+SONAME_FLAG := -Wl,-install_name,@rpath/libhexpr_atomci.so
+else
+SONAME_FLAG := -Wl,-soname,libhexpr_atomci.so
+endif
+
 $(SOLIB): $(OBJS)
-	$(CC) -shared -Wl,-soname,libhexpr_atomci.so $^ -o $@ $(LDLIBS)
+	$(CC) -shared $(SONAME_FLAG) $^ -o $@ $(LDLIBS)
 
 $(BUILD)/test_terms: tests/test_terms.c tests/terms_spaces.h $(ALIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(ALIB) -o $@ $(LDLIBS)

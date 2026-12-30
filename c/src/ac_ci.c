@@ -43,7 +43,7 @@
 #include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
-#include <omp.h>
+#include "ac_omp.h"
 #include <stdlib.h>
 #include <string.h>
 

@@ -1,0 +1,25 @@
+title: " He HF + SD-CI "
+deck: run.deck
+csf: run.csf
+atom:
+  z: 2
+  ang: S
+  spin: 1
+files:
+  cfptable: ./CFPTBL
+  basis: run.bas
+  open:
+    - unit: 27, file: atom.NO, format: binary, status: unknown
+orbital:
+
+  active: 1S
+  outer: 2S, 2P, 1D, 1F
+reference:
+  - scf: true, occ: 1S*2
+ctrl:
+  ai: type: 2, idprnt: 0
+  mc: itmax: 60
+  wf: rule: 1, npflg: 0
+  tr: from_record: 1
+  ci: ips: 7, maxit: 100, nsdim: 100, nstate: 1
+  rs: print: 0.01, rule: 2, nrnfg: 0

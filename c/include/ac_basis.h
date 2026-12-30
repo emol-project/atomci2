@@ -48,6 +48,36 @@ typedef struct {
     double *c[AC_BASIS_MAXL];      /* [l] count[l] x nob[l], basis fastest   */
 } ac_basis;
 
+/* The basis alone (NFAII); nob[l] = 0 and c[l] = NULL. Returns 0 or -1. */
+int ac_basis_load_ao(ac_basis *b, const char *ao_path, char *err, int errlen);
+
+/* After ac_basis_load_ao: the MO coefficients of WRTCP (unit 21). */
+int ac_basis_load_vec(ac_basis *b, const char *vec_path, char *err, int errlen);
+
+/* A vector file IVCS (unit 27, e.g. atom.NO), written by STOVC, WMEGU,
+   RPAUL or RPAULC; FIND and PRINT of src/cinewx.f read it. A sequence of
+   vector sets, each
+     NAME(20) (80 characters), NSET, NSYM, NBF(20), NOB(20), ...  int32
+   (the rest of the record, NIND and IND or five zeros, is not used), then
+   for every l with NBF(l)*NOB(l) > 0 one record
+     M int32, C(NBF(l)*NOB(l)) real*8, basis index fastest.
+   M is l counted from 0 in the files seen; l+1 is accepted as well. */
+typedef struct {
+    int nset, nsym;
+    int nbf[AC_BASIS_MAXL], nob[AC_BASIS_MAXL];
+    char name[81]; /* NAME without the trailing blanks */
+} ac_ivcs_info;
+
+/* The headers of all sets, at most max of them. Returns the number of sets
+   in the file (which may exceed max) or -1. */
+int ac_ivcs_list(const char *ivcs_path, ac_ivcs_info *out, int max, char *err, int errlen);
+
+/* After ac_basis_load_ao: the set numbered nset (NSET of its header), or the
+   last set for nset <= 0. Its header goes to *info when info is not NULL.
+   NBF must agree with the basis; l beyond NSYM get no orbitals. */
+int ac_basis_load_ivcs(ac_basis *b, const char *ivcs_path, int nset, ac_ivcs_info *info,
+                       char *err, int errlen);
+
 int ac_basis_load(ac_basis *b, const char *ao_path, const char *vec_path,
                   char *err, int errlen);
 void ac_basis_free(ac_basis *b);

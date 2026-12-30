@@ -52,6 +52,9 @@ The C code reimplements ATOMCI's angular method (the two papers above) and
 was checked against the Fortran, other programs and the literature; the
 formulation and the checks are in the [ATOMCI2 technical note](https://doi.org/10.5281/zenodo.24223209).
 
+ATOMCI2 can also be used through an AI coding agent: see
+[Use ATOMCI2 with an AI agent](#use-atomci2-with-an-ai-agent).
+
 ## Status
 
 ATOMCI builds and runs with gfortran 9 or later and the system BLAS/LAPACK.
@@ -113,6 +116,76 @@ The examples generate the CFP table in C and need no Fortran file, except
 `f2p_acfs` and `tm_acfs`, which first run the Fortran ATOMCI and need
 `ATOMCI_HOME` (`make install` above). The input of the C tools is in
 [`docs/C_SPIN_MANUAL.md`](docs/C_SPIN_MANUAL.md).
+
+## Use ATOMCI2 with an AI agent
+
+ATOMCI2 comes with an **agent skill** (`skills/atomci2-term-id/`) and command-line tools
+(`cahf`, `atomci_id`, `bse2atomci`) so that a coding agent running on your own Mac or Linux machine can
+build ATOMCI2, run the calculations, and assign your measured levels of 3d-element ions (charge 1+ to 3+)
+to configurations and LS terms. Every assignment comes with a confidence (*certain*, *probable*,
+*uncertain*), the alternative when it is not certain, and the measurement that would decide it. The agent
+asks you before long calculations and before choices that are yours to make, and keeps a record of each
+calculation (`run.json`) so it can be reproduced.
+
+The tests below were run with Claude Code (Claude Opus 5.5 in the three tests where the agent did
+everything itself), on Intel macOS 14 and Debian 13. Apple Silicon has not been tested. The skill is plain
+Markdown, and `AGENTS.md` at the top of the repository points to it, so other coding agents that read
+`AGENTS.md` (Codex, for example) can probably use it as well; this has not been tested.
+
+### What you can rely on, and what you cannot
+
+**Reliable.** Which configuration and LS term a level belongs to when its J pattern and fine structure
+are distinctive. In five tests against NIST (356 levels of Ti II, Ti III, V II, V III, Mn IV), every one
+of the 157 levels the agent marked *certain* was right, and 111 of 119 marked *probable*. Read this with
+two cautions. The agent was not given the labels and had no web access, but the NIST labels are public
+and the underlying model may have met them in training. And 157 of 157 limits the error rate of
+*certain* to about 2 %, not to zero.
+
+**Not decidable from the calculation alone — the agent says so:**
+- **Strongly mixed levels.** When two or three LS terms of the same J lie within a few hundred cm⁻¹,
+  each level is a mixture and its single label is a convention; the calculation does not reproduce the
+  published label reliably, even with spin–orbit included. A measured g factor decides most of them;
+  the agent gives the computed g of each candidate.
+- **The configuration of terms of the same LS in overlapping configurations.** In singly charged ions,
+  where 3dᴺ and 3dᴺ⁻¹4s lie at the same energies (V II), the computed positions are not accurate enough
+  (errors ~10³ cm⁻¹) to say which of two close terms belongs to which configuration.
+- **Positions.** Within a configuration the computed terms are good to about 10³ cm⁻¹ after one shift;
+  configurations relative to each other are worse. Assignments are made from patterns, never from
+  positions alone.
+
+In the tests, 36 of the 356 assignments disagreed with NIST, all in the first two cases above; the agent
+had marked 28 of them *uncertain* and 8 *probable*, and gave the NIST label as the alternative for 32.
+The skill was revised after each test, so the numbers are those of the tests as they were run; the
+present rules have not been tested again as a whole. After the tests `atomci_id` was also corrected:
+with spin–orbit it could leave out upper levels without a message; it now takes the number of levels
+from the configurations and names those it did not find. What the agents got wrong and what they asked is
+recorded in `skills/atomci2-term-id/benchmarks/`.
+
+**Outside the tested range** — neutral atoms, Rydberg series, 4d/5d/4f elements, precise positions,
+hyperfine structure — the skill tells the agent to say so and not to report anything as certain.
+E1 lines are computed at the simplest level: in V III and Ti III, 54 of 61 transition probabilities
+were within a factor 2 of the measured ones (themselves of NIST accuracy class D, ±50 %).
+
+| agent's confidence | levels | agree with NIST |
+|---|---|---|
+| certain | 157 | 157 |
+| probable | 119 | 111 |
+| uncertain | 80 | 52 |
+
+<details><summary>Per test</summary>
+
+| test | levels | agree | certain | probable | uncertain |
+|---|---|---|---|---|---|
+| Ti II, computed outputs given to the agent | 37 | 35 | 11 / 11 | 22 / 22 | 2 / 4 |
+| V III, computed outputs given to the agent | 77 | 75 | 51 / 51 | 22 / 22 | 2 / 4 |
+| Ti III, agent installs and computes everything (macOS) | 26 | 22 | 21 / 21 | 1 / 3 | 0 / 2 |
+| Mn IV, agent installs and computes everything (Debian) | 89 | 87 | 47 / 47 | 25 / 25 | 15 / 17 |
+| V II, agent installs and computes everything (Debian) | 127 | 101 | 27 / 27 | 41 / 47 | 33 / 53 |
+
+</details>
+
+To start: [`skills/README.md`](skills/README.md) (how to make the skill visible to your agent) and
+[`AGENTS.md`](AGENTS.md).
 
 ## Effective Hamiltonians of 3dᴺ ions (heff/)
 
@@ -192,6 +265,8 @@ The C tools:
 | [docs/FPL_LANGUAGE_SPEC.md](docs/FPL_LANGUAGE_SPEC.md) | Quick reference for FPL, the in-tree Fortran preprocessor language |
 | [ATOMCI2 technical note](https://doi.org/10.5281/zenodo.24223209) | **Technical note** (PDF, on Zenodo): the formulation of the C tools (angular algebra, Breit–Pauli terms, properties) and their validation, and the effective Hamiltonians of `heff/` |
 | [docs/C_SPIN_MANUAL.md](docs/C_SPIN_MANUAL.md) | **Input manual of the C tools** `acatsp` and `acfs`: options, input files, reading the output, the examples |
+| [docs/ORBITAL_EXPORT.md](docs/ORBITAL_EXPORT.md) | `acorb`: the radial functions of the basis, the orbitals and the natural orbitals, and the radial density, as tables for plotting programs |
+| [docs/PAIR_DENSITY.md](docs/PAIR_DENSITY.md) | `ac2rdm`, `acpair`: the two-particle density of a CI state, the angle between two electrons and the correlation hole, as tables for plotting programs |
 | [docs/C_PERFORMANCE.md](docs/C_PERFORMANCE.md) | Long CSF lists with the C tools: times and memory measured, the settings that matter, what is not done yet |
 | [CHANGELOG.md](CHANGELOG.md) | The changes of each release |
 | [c/README.md](c/README.md) | The C modules and tools |
@@ -199,6 +274,9 @@ The C tools:
 | [c/tests/README.md](c/tests/README.md) | The checks and the comparisons with other programs and the literature |
 | [hexpr-atomci/README.md](hexpr-atomci/README.md) | The library hexpr-atomci: build, API, example |
 | [heff/README.md](heff/README.md) | The effective-Hamiltonian package: requirements, examples, scripts, tests |
+| [scripts/cahf/README.md](scripts/cahf/README.md) | The tools `cahf`, `atomci_id` and `bse2atomci`: orbitals, CSF lists and runs for the identification of levels |
+| [skills/README.md](skills/README.md) | The agent skill: what it does and how to make it visible to a coding agent |
+| [AGENTS.md](AGENTS.md) | Where a coding agent starts in this repository |
 
 The original 1994 program manual (installation, NAMELIST reference, file
 formats) is kept under `docs/` as the `*.002` / `*.doc` / `atomci.tex` files.

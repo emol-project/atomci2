@@ -65,7 +65,7 @@ lof() {
         echo "$a*2 35*1"
         if [ $(($(lof "$a") % 2)) = 1 ]; then echo "34*2 $a*1"; echo "35*2 $a*1"; fi
     done
-    for a in $(seq 1 12); do for b in $(seq $((a + 1)) 12); do
+    for a in $(seq 1 12); do for ((b = a + 1; b <= 12; b++)); do # not seq: see dump.sh
         if [ $((($(lof "$a") + $(lof "$b")) % 2)) = 1 ]; then echo "34*1 $a*1 $b*1"; else echo "35*1 $a*1 $b*1"; fi
     done; done
 } > "$tmp/med"

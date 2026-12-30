@@ -26,7 +26,7 @@
 #include "ac_hfsrel.h"
 
 #include <math.h>
-#include <omp.h>
+#include "ac_omp.h"
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>

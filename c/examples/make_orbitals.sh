@@ -12,6 +12,7 @@
 #
 #   ./make_orbitals.sh [name ...]    (default: all)
 set -euo pipefail
+unset CDPATH  # with CDPATH set, cd prints the directory and $(cd ... && pwd) gets two lines
 here=$(cd "$(dirname "$0")" && pwd)
 export PATH=${ATSP_BIN:-$HOME/atsp_work/atsp/bin}:$PATH
 command -v hf > /dev/null || { echo "ATSP hf not found (set ATSP_BIN)" >&2; exit 1; }

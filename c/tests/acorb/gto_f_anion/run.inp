@@ -1,0 +1,39 @@
+title: " F anion 1S qzp_ddh sample "
+deck: run.deck
+csf: run.csf
+
+atom:
+  z: 9
+  ang: S
+  spin: 1
+
+files:
+  cfptable: ./CFPTBL
+  basis: f_qzp_ddh.bas
+  open:
+    - unit: 27, file: atom.NO, format: binary, status: unknown
+
+orbital:
+  frozen_core: 1S
+  active: 2S, 2P
+  outer: 7S, 6P, 5D, 4F, 3G, 2H
+
+reference:
+  - scf: true, occ: 2S*2 2P*6
+
+passes:
+  -
+    title: " F- PASS1 HF+SDCI "
+    ctrl:
+      ai: type: 2, idprnt: 0
+      mc: itmax: 40
+      wf: rule: 1, npflg: 0
+      tr: from_record: 1
+      ci: ips: 7, maxit: 100, nsdim: 100, nstate: 1
+      rs: print: 0.01, rule: 2, nrnfg: 0
+  -
+    title: " F- PASS2 NO "
+    ctrl:
+      tr: from_record: 2
+      ci: ips: 7, maxit: 100, nsdim: 100, nstate: 1
+      rs: print: 0.01, rule: 2, nrnfg: 0

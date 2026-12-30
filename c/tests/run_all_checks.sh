@@ -11,7 +11,7 @@ cd "$here"
 make -s || exit 1
 status=0
 for t in ${TARGETS:-check check-l0-exact check-l3 check-l3-addr check-l4 check-rank check-cfpgen check-pyref \
-         check-s2m1 check-s2m2 check-s2m3 check-s2m4 check-s2m6 check-s2m6b check-s2m7 check-s2m9 check-s2m11 check-atsp check-library check-v5}; do
+         check-s2m1 check-s2m2 check-s2m3 check-s2m4 check-s2m6 check-s2m6b check-s2m7 check-s2m9 check-s2m11 check-atsp check-library check-v5 check-acorb check-pair}; do
     log=$(mktemp)
     start=$(date +%s)
     if make -s "$t" PYREF_PYTHON="$py" PYTHON="$py" > "$log" 2>&1; then

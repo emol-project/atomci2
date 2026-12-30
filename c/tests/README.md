@@ -88,6 +88,7 @@ variables and which script must run first. Their defaults are under
 |---|---|---|
 | `check` | L0 to L4: Wigner symbols, CFP, SHMS, SMAT, addresses and tapes against the Fortran in the same process | the Fortran build and recordings |
 | `check-l0-exact` | 6j and 9j against exact rational sums | Python |
+| `check-l2-spectator` | part of `check`: SHMS of the Fortran and of C is 0 when a shell before the operators is in another state | the Fortran build, made from this `src/` |
 | `check-rank` | non-scalar one-body total ranks | |
 | `check-cfpgen` | the CFP table generated in C against `CFPTBL`, byte for byte | |
 | `check-pyref`, `check-s2m1` | the general engine against PythonRef (`c/python`) | numpy |
@@ -101,6 +102,8 @@ variables and which script must run first. Their defaults are under
 | `check-s2m11` | the regularized α² hfs correction against the Python prototype; `lagfock` gives the levels of the bare-h orbitals (`s2m11/lagfock.sh`) | numpy |
 | `check-v5` | a determinant CI on PySCF integrals in the same basis and orbitals (about 25 minutes) | PySCF; `m5/run_m5.sh` first |
 | `check-atsp` | ATSP in its own HF orbitals | ATSP, `ATSP_SRC` |
+| `check-acorb` | `acorb` against `scripts/acorb/acorb.py` on a GTO run (F⁻) and an STO run (B) kept in `acorb/`; orthonormality, binary against printed vectors, electron count | numpy |
+| `check-pair` | `ac2rdm` and `acpair` on He, Ne and C runs kept in `pair/`, against a He wavefunction solved in the script, the closed-shell formula and 2p² ³P | numpy |
 | `check-library` | the library hexpr-atomci alone, and its PySCF example | PySCF for the example |
 
 ## Checks of the formulas

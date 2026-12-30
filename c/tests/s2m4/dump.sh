@@ -32,7 +32,8 @@
 #   6. the large list: all 558 configurations are read (11174 CSFs; its lowest LS level
 #      is below that of the medium list, which it contains).
 # and here, without numpy:
-#   7. the list is checked: every line has the same number of electrons (an empty closed
+#   7. ls with AC_LSJ_DISK (the rows of h in a file): output and files as without;
+#   8. the list is checked: every line has the same number of electrons (an empty closed
 #      shell must be written 33*0), positions and occupations are possible.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -51,25 +52,26 @@ lof() {
     elif [ "$1" -le 23 ]; then echo 3; elif [ "$1" -le 27 ]; then echo 4; elif [ "$1" -le 30 ]; then echo 5
     else echo 6; fi
 }
-# the configurations of odd parity with a, b <= $1
+# the configurations of odd parity with a, b <= $1. The loop over b is not a "seq": from
+# 13 to 12 the seq of macOS counts down instead of printing nothing.
 list() {
     echo "34*2 35*1"; echo "35*3"
     for a in $(seq 1 32); do
         echo "$a*2 35*1"
         if [ $(($(lof "$a") % 2)) = 1 ]; then echo "34*2 $a*1"; echo "35*2 $a*1"; fi
     done
-    for a in $(seq 1 "$1"); do for b in $(seq $((a + 1)) "$1"); do
+    for a in $(seq 1 "$1"); do for ((b = a + 1; b <= $1; b++)); do
         if [ $((($(lof "$a") + $(lof "$b")) % 2)) = 1 ]; then echo "34*1 $a*1 $b*1"; else echo "35*1 $a*1 $b*1"; fi
     done; done
 }
 list 12 > "$tmp/med"
 list 32 > "$tmp/big"
-[ "$(wc -l < "$tmp/med")" = 128 ] && [ "$(wc -l < "$tmp/big")" = 558 ] ||
+[ "$(wc -l < "$tmp/med")" -eq 128 ] && [ "$(wc -l < "$tmp/big")" -eq 558 ] ||
     { echo "dump.sh: the lists have $(wc -l < "$tmp/med") and $(wc -l < "$tmp/big") lines"; exit 1; }
 {
     echo "34*2 35*1"
     for a in $(seq 1 32); do echo "34*2 $a*1"; echo "$a*2 35*1"; echo "35*2 $a*1"; done
-    for a in $(seq 1 12); do for b in $(seq $((a + 1)) 12); do echo "34*1 $a*1 $b*1"; done; done
+    for a in $(seq 1 12); do for ((b = a + 1; b <= 12; b++)); do echo "34*1 $a*1 $b*1"; done; done
 } > "$tmp/mix"
 
 s=$r/configs
@@ -98,7 +100,28 @@ AC_TIME=1 AC_DAV_PART_DENSE=0 AC_LSJ_SPARSE=1 acfs "$b" 3 noso dav=100 > "$tmp/b
 AC_TIME=1 AC_DAV_PART_DENSE=0 AC_LSJ_DENSE=1  acfs "$b" 3 noso dav=100 > "$tmp/b12.out" 2> "$tmp/b12.err"
 AC_LSJ_SPARSE=1 acfs "$tmp/big" 1 ls dump="$tmp/c1"           > "$tmp/c1.out"
 
-# 7. the list is checked. A default closed shell that a line does not list is added full, so
+# 7. ls with the rows of h in a file (AC_LSJ_DISK): the same output to the last digit, with
+#    and without the second pass (proj); a directory that is not there is an error
+mkdir "$tmp/disk"
+AC_LSJ_SPARSE=1 AC_LSJ_DISK="$tmp/disk" acfs "$b" 3 ls dav=100 dump="$tmp/b6d" > "$tmp/b6d.out" 2> "$tmp/b6d.err"
+AC_LSJ_SPARSE=1 acfs "$b" 3 ls dav=100 so2 ss proj dump="$tmp/b13" > "$tmp/b13.out"
+AC_LSJ_SPARSE=1 AC_LSJ_DISK="$tmp/disk" acfs "$b" 3 ls dav=100 so2 ss proj dump="$tmp/b13d" > "$tmp/b13d.out" 2> "$tmp/b13d.err"
+cmp -s "$tmp/b6.out" "$tmp/b6d.out" && cmp -s "$tmp/b13.out" "$tmp/b13d.out" ||
+    { echo "dump.sh: ls with AC_LSJ_DISK changes the output"; exit 1; }
+for f in e vec; do
+    for x in "$tmp"/b6.S*."$f".npy; do
+        cmp -s "$x" "$tmp/b6d.${x#"$tmp/b6."}" || { echo "dump.sh: ls with AC_LSJ_DISK changes $(basename "$x")"; exit 1; }
+    done
+done
+grep -q 'AC_LSJ_DISK: the rows of h' "$tmp/b6d.err" && grep -q 'AC_LSJ_DISK: the rows of h' "$tmp/b13d.err" ||
+    { echo "dump.sh: ls with AC_LSJ_DISK did not put the rows of h in a file"; exit 1; }
+[ -z "$(ls -A "$tmp/disk")" ] || { echo "dump.sh: AC_LSJ_DISK left a file behind"; exit 1; }
+if AC_LSJ_SPARSE=1 AC_LSJ_DISK="$tmp/nodir" acfs "$b" 3 ls > /dev/null 2>&1; then
+    echo "dump.sh: ls with AC_LSJ_DISK in a directory that is not there must fail"; exit 1
+fi
+echo "   ls with the rows of h in a file (AC_LSJ_DISK): output and files identical, with and without proj"
+
+# 8. the list is checked. A default closed shell that a line does not list is added full, so
 #    1s0 written without 1s is 1s2 and has two electrons too many: such a list used to run,
 #    without that configuration in effect and without a word. Now it is refused; with 33*0
 #    it runs and lowers the level. Also refused: a position outside the tape's orbital list,

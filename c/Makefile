@@ -18,7 +18,19 @@ PYTHON  ?= python3
 WARN    := -Wall -Wextra -pedantic
 # OpenMP parallelizes the Breit-Pauli matrix build (ac_lsj_prepare); OMPFLAGS=
 # builds serially. The engine's caches are thread-local (_Thread_local).
-OMPFLAGS ?= -fopenmp
+# By default -fopenmp is used when $(CC) accepts it. A compiler without it
+# (Apple's clang) builds serially, with a notice; for OpenMP on macOS use
+# Homebrew's gcc, e.g. make CC=gcc-16. c/include/ac_omp.h stands in for
+# <omp.h> in a serial build, and -Wno-unknown-pragmas silences "#pragma omp".
+ifeq ($(origin OMPFLAGS),undefined)
+OMPFLAGS := $(shell printf 'int main(void){return 0;}\n' | $(CC) -fopenmp -x c - -o /dev/null >/dev/null 2>&1 && echo -fopenmp)
+endif
+ifeq ($(strip $(OMPFLAGS)),)
+WARN    += -Wno-unknown-pragmas
+ifeq ($(MAKECMDGOALS),)
+$(info $(CC) has no -fopenmp: the C tools are built without OpenMP (one thread). For OpenMP on macOS: make CC=gcc-16 (Homebrew gcc).)
+endif
+endif
 CFLAGS  ?= -O2 -std=c11 $(WARN) -Werror $(OMPFLAGS)
 # The angular engine (Wigner symbols, CFP, CSFs, operator trees, factorization,
 # Hamiltonian expressions) is the library hexpr-atomci, in its own top-level folder.
@@ -41,18 +53,31 @@ SRCS  := src/ac_smat.c src/ac_addr.c src/ac_tape.c src/ac_ints.c src/ac_ci.c \
          src/ac_basis.c src/ac_radial.c src/ac_lsj.c src/ac_tabrad.c \
          src/ac_biorth.c src/ac_hfsrel.c src/ac_dump.c
 TOOLS := $(BUILD)/acgen $(BUILD)/nfte_dump $(BUILD)/acci $(BUILD)/acterms $(BUILD)/acrad $(BUILD)/acfs $(BUILD)/acatsp \
-         $(BUILD)/cfpgen
-# system BLAS/LAPACK for the CI diagonalization (as src/Makefile)
-LAPACK_LINK := $(shell pkg-config --libs lapack blas 2>/dev/null || pkg-config --libs openblas 2>/dev/null)
+         $(BUILD)/cfpgen $(BUILD)/acorb $(BUILD)/ac2rdm $(BUILD)/acpair
+# system BLAS/LAPACK for the CI diagonalization (as src/Makefile). On macOS,
+# Homebrew's openblas and lapack are keg-only, so their pkgconfig directories
+# are added to PKG_CONFIG_PATH (no-op without brew). PKG_CONFIG_PATH is passed
+# to pkg-config on its command line because Apple's make (GNU Make 3.81) does
+# not export it to $(shell) in the same parse (see src/Makefile).
+PKG_CONFIG_PATH := $(shell p="$$PKG_CONFIG_PATH"; \
+	if command -v brew >/dev/null 2>&1; then \
+		for f in openblas lapack; do \
+			d="$$(brew --prefix $$f 2>/dev/null)/lib/pkgconfig"; \
+			[ -d "$$d" ] && p="$$d:$$p"; \
+		done; \
+	fi; \
+	printf '%s' "$$p")
+export PKG_CONFIG_PATH
+LAPACK_LINK := $(shell PKG_CONFIG_PATH="$(PKG_CONFIG_PATH)" pkg-config --libs lapack blas 2>/dev/null || PKG_CONFIG_PATH="$(PKG_CONFIG_PATH)" pkg-config --libs openblas 2>/dev/null)
 OBJS  := $(SRCS:src/%.c=$(BUILD)/%.o)
 LIB   := $(BUILD)/libac.a
 
 FTN_L0 := xwig6j.o delta.o f3l.o setwig.o
 FTN_L1 := $(FTN_L0) xcfp.o setcfp.o cfpset.o isp.o ior.o
 
-.PHONY: all check check-l0 check-l0-exact check-l1 check-l2 check-l3 \
+.PHONY: all check check-l0 check-l0-exact check-l1 check-l2 check-l2-spectator check-l3 \
         check-l3-addr check-l4 check-pyref check-rank check-cfpgen check-s2m1 check-s2m2 check-s2m3 check-s2m4 check-s2m6 \
-        check-s2m6b check-s2m7 check-s2m9 check-s2m11 check-v5 check-atsp check-library clean
+        check-s2m6b check-s2m7 check-s2m9 check-s2m11 check-v5 check-atsp check-library check-acorb check-pair clean
 
 all: $(LIB) $(TOOLS)
 
@@ -107,6 +132,12 @@ $(BUILD)/wigner_dump: tests/wigner_dump.c $(LIB)
 $(BUILD)/test_l2_shms: tests/test_l2_shms.c $(LIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LIB) $(LDLIBS)
 
+# the Fortran SHMS itself, with what it calls (SHMSD excepted, see the source)
+FTN_SHMS := $(FTN_L1) shms.o shmsrc.o wt9x.o fpl90lib.o iqtime.o
+
+$(BUILD)/test_l2_spectator: $(BUILD)/test_l2_spectator.o $(BUILD)/ftn_helper.o $(LIB)
+	$(FC) -o $@ $^ $(addprefix $(FTN_BUILD)/,$(FTN_SHMS)) $(LDLIBS)
+
 $(BUILD)/test_l3_smat: tests/test_l3_smat.c $(LIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LIB) $(LDLIBS)
 
@@ -127,7 +158,7 @@ check-l4: $(BUILD)/acgen $(BUILD)/nfte_diff
 	    $(BUILD)/nfte_diff $$d/fort.15 $(BUILD)/$$(basename $$d).nfte || exit 1; \
 	done
 
-check: check-l0 check-l0-exact check-l1 check-l2 check-l3 check-l3-addr check-l4
+check: check-l0 check-l0-exact check-l1 check-l2 check-l2-spectator check-l3 check-l3-addr check-l4
 
 # the library by itself, away from this tree, and its PySCF example
 check-library:
@@ -228,6 +259,17 @@ check-l3-addr: $(BUILD)/test_l3_addr
 
 check-l2: $(BUILD)/test_l2_shms
 	$< $(FTN_BUILD)/CFPTBL $(wildcard $(M0_RUN)/trace-*/trace/shms.txt)
+
+# acorb and scripts/acorb/acorb.py on the F- (GTO) and B (STO) runs of c/tests/acorb
+check-acorb: $(BUILD)/acorb
+	PYTHON=$(PYTHON) bash tests/acorb/check.sh
+
+# ac2rdm and acpair against formulas without the angular code, on the runs of c/tests/pair
+check-pair: $(BUILD)/ac2rdm $(BUILD)/acpair $(BUILD)/acorb
+	PYTHON=$(PYTHON) bash tests/pair/check.sh
+
+check-l2-spectator: $(BUILD)/test_l2_spectator
+	$< $(FTN_BUILD)/CFPTBL
 
 check-l3: $(BUILD)/test_l3_smat
 	$< $(FTN_BUILD)/CFPTBL $(wildcard $(M0_RUN)/trace-*/trace/smat.txt)

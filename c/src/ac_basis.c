@@ -294,6 +294,150 @@ out:
     return rc;
 }
 
+int ac_basis_load_ao(ac_basis *b, const char *ao_path, char *err, int errlen)
+{
+    memset(b, 0, sizeof *b);
+    if (load_ao(b, ao_path, err, errlen)) {
+        ac_basis_free(b);
+        return -1;
+    }
+    return 0;
+}
+
+int ac_basis_load_vec(ac_basis *b, const char *vec_path, char *err, int errlen)
+{
+    return load_vec(b, vec_path, err, errlen);
+}
+
+/* the header of a vector set from the record in f */
+static int ivcs_header(const ac_ftn_file *f, ac_ivcs_info *h)
+{
+    if (f->len < 80 + 4 * 42)
+        return -1;
+    memcpy(h->name, f->buf, 80);
+    h->name[80] = '\0';
+    for (int i = 79; i >= 0 && (h->name[i] == ' ' || h->name[i] == '\0'); i--)
+        h->name[i] = '\0';
+    size_t lead = strspn(h->name, " ");
+    memmove(h->name, h->name + lead, strlen(h->name + lead) + 1);
+    for (int i = 0; h->name[i]; i++)
+        if ((unsigned char)h->name[i] < 32 || (unsigned char)h->name[i] > 126)
+            h->name[i] = '?';
+    ac_ftn_cursor c;
+    ac_ftn_cursor_init(&c, f);
+    c.pos = 80;
+    h->nset = ac_ftn_i32(&c);
+    h->nsym = ac_ftn_i32(&c);
+    int nbf[20], nob[20];
+    for (int i = 0; i < 20; i++) nbf[i] = ac_ftn_i32(&c);
+    for (int i = 0; i < 20; i++) nob[i] = ac_ftn_i32(&c);
+    if (c.bad || h->nsym < 1 || h->nsym > 20)
+        return -1;
+    memset(h->nbf, 0, sizeof h->nbf);
+    memset(h->nob, 0, sizeof h->nob);
+    for (int l = 0; l < h->nsym; l++) {
+        if (nbf[l] < 0 || nob[l] < 0)
+            return -1;
+        h->nbf[l] = nbf[l];
+        h->nob[l] = nob[l];
+    }
+    return 0;
+}
+
+/* Read the sets of an IVCS file in order. For each set the header goes to
+   list[k] (k < max); the coefficients are kept in b only for the set
+   wanted (want > 0: NSET; want <= 0: the last one). Returns the number of
+   sets, or -1. */
+static int ivcs_scan(const char *path, ac_ivcs_info *list, int max, ac_basis *b, int want,
+                     ac_ivcs_info *got, char *err, int errlen)
+{
+    ac_ftn_file f;
+    if (ac_ftn_open(&f, path, "rb"))
+        return fail(err, errlen, "cannot open %s", path);
+    int n = 0, found = 0, rc;
+    double *c[AC_BASIS_MAXL] = {0};
+    ac_ivcs_info h;
+    while ((rc = ac_ftn_read(&f)) == AC_FTN_OK) {
+        if (ivcs_header(&f, &h)) {
+            fail(err, errlen, "%s: record %d is not the header of a vector set", path, n + 1);
+            goto bad;
+        }
+        if (n < max)
+            list[n] = h;
+        n++;
+        int keep = b && (want <= 0 || h.nset == want);
+        for (int l = 0; l < h.nsym; l++) {
+            size_t need = (size_t)h.nbf[l] * h.nob[l];
+            if (need == 0)
+                continue;
+            if (ac_ftn_read(&f) != AC_FTN_OK) {
+                fail(err, errlen, "%s: set %d ends before the vectors of l = %d", path, h.nset, l);
+                goto bad;
+            }
+            ac_ftn_cursor cu;
+            ac_ftn_cursor_init(&cu, &f);
+            int m = ac_ftn_i32(&cu);
+            if ((m != l && m != l + 1) || ac_ftn_left(&cu) != need * 8) {
+                fail(err, errlen, "%s: set %d, l = %d: record of M = %d with %zu bytes, %zu expected",
+                     path, h.nset, l, m, ac_ftn_left(&cu), need * 8);
+                goto bad;
+            }
+            if (!keep)
+                continue;
+            if (l >= b->nl || h.nbf[l] != b->count[l]) {
+                fail(err, errlen, "%s: set %d has NBF(%d) = %d, the basis %d", path, h.nset, l + 1,
+                     h.nbf[l], l < b->nl ? b->count[l] : 0);
+                goto bad;
+            }
+            free(c[l]);
+            c[l] = malloc(need * sizeof(double));
+            if (!c[l]) {
+                fail(err, errlen, "out of memory");
+                goto bad;
+            }
+            for (size_t i = 0; i < need; i++)
+                c[l][i] = ac_ftn_f64(&cu);
+        }
+        if (keep) {
+            for (int l = 0; l < AC_BASIS_MAXL; l++) {
+                free(b->c[l]);
+                b->c[l] = c[l];
+                b->nob[l] = c[l] ? h.nob[l] : 0;
+                c[l] = NULL;
+            }
+            if (got)
+                *got = h;
+            found = 1;
+            if (want > 0)
+                break;
+        }
+    }
+    if (rc != AC_FTN_OK && rc != AC_FTN_EOF) {
+        fail(err, errlen, "%s: not a Fortran unformatted file, or truncated", path);
+        goto bad;
+    }
+    ac_ftn_close(&f);
+    if (b && !found)
+        return fail(err, errlen, want > 0 ? "%s: no vector set %d" : "%s: no vector set", path, want);
+    return n;
+bad:
+    for (int l = 0; l < AC_BASIS_MAXL; l++)
+        free(c[l]);
+    ac_ftn_close(&f);
+    return -1;
+}
+
+int ac_ivcs_list(const char *ivcs_path, ac_ivcs_info *out, int max, char *err, int errlen)
+{
+    return ivcs_scan(ivcs_path, out, max, NULL, 0, NULL, err, errlen);
+}
+
+int ac_basis_load_ivcs(ac_basis *b, const char *ivcs_path, int nset, ac_ivcs_info *info,
+                       char *err, int errlen)
+{
+    return ivcs_scan(ivcs_path, NULL, 0, b, nset, info, err, errlen) < 0 ? -1 : 0;
+}
+
 int ac_basis_load(ac_basis *b, const char *ao_path, const char *vec_path,
                   char *err, int errlen)
 {

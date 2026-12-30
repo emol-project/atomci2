@@ -19,15 +19,18 @@
  *                    Vol. II (1962), ch. XXI (radiative rates)
  * Physical constants are those of CODATA 2018 (ac_lsj.h).
  */
-/* mkstemp, ftruncate, posix_fallocate, mmap (the rows of w and w2 on disk) */
+/* mkstemp, ftruncate, posix_fallocate, pwrite, mmap, and madvise beside them
+   (the rows of h, w and w2 on disk) */
 #define _POSIX_C_SOURCE 200809L
+#define _DEFAULT_SOURCE
+#define _DARWIN_C_SOURCE
 #include "ac_lsj.h"
 #include "ac_dump.h"
 #include "ac_radial.h"
 #include "ac_wigner.h"
 
 #include <math.h>
-#include <omp.h>
+#include "ac_omp.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,6 +40,28 @@
 #include <sys/mman.h>
 #include <unistd.h>
 #define AC_LSJ_HAVE_MMAP 1
+#endif
+
+#ifdef AC_LSJ_HAVE_MMAP
+/* allocate the blocks [off, off + len) of a file; 0 on success. macOS has no
+   posix_fallocate: writing zeros there allocates the blocks just the same */
+static int lsj_reserve(int fd, off_t off, off_t len)
+{
+#if defined(__APPLE__)
+    static const char zero[1 << 16];
+    while (len > 0) {
+        size_t n = len < (off_t)sizeof zero ? (size_t)len : sizeof zero;
+        ssize_t w = pwrite(fd, zero, n, off);
+        if (w <= 0)
+            return 1;
+        off += w;
+        len -= w;
+    }
+    return 0;
+#else
+    return posix_fallocate(fd, off, len);
+#endif
+}
 #endif
 
 static int fail(char *err, int errlen, const char *fmt, ...)
@@ -262,7 +287,49 @@ static void file_free(ac_lsj_file *F)
     free(F->at);
     free(F->left);
     free(F->next);
+    free(F->plen);
     memset(F, 0, sizeof *F);
+}
+
+/* The part [a, b) of the mapped file F is not needed for now: its pages
+   leave the memory of the program. Nothing is lost: the mapping is shared
+   with the file, whose pages the system keeps (and writes out) as it sees
+   fit, and reading the part again brings them back. Only whole pages inside
+   the part are let go. Linux; elsewhere nothing is done. */
+static void file_release(const ac_lsj_file *F, size_t a, size_t b)
+{
+#if defined(AC_LSJ_HAVE_MMAP) && defined(__linux__)
+    static size_t page;
+    if (!F->map)
+        return;
+    if (!page) {
+        long ps = sysconf(_SC_PAGESIZE);
+        page = ps > 0 ? (size_t)ps : 4096;
+    }
+    a = (a + page - 1) & ~(page - 1);
+    b &= ~(page - 1);
+    if (b > a)
+        (void)madvise(F->map + a, b - a, MADV_DONTNEED);
+#else
+    (void)F, (void)a, (void)b;
+#endif
+}
+
+/* a number of /proc/self/status (kB) or /proc/self/io (bytes) by its key
+   ("VmHWM:", "read_bytes:"), or -1 (not Linux) */
+static double proc_number(const char *file, const char *key)
+{
+    FILE *f = fopen(file, "r");
+    char line[256];
+    double v = -1.0;
+    size_t len = strlen(key);
+    if (!f)
+        return v;
+    while (fgets(line, sizeof line, f))
+        if (!strncmp(line, key, len))
+            v = atof(line + len);
+    fclose(f);
+    return v;
 }
 
 static void rows_free(ac_lsj_rows *R)
@@ -299,9 +366,11 @@ static int file_map(ac_lsj_file *F, const char *dir, int nlab)
     F->at = calloc(nl, sizeof *F->at);
     F->left = calloc(nl, sizeof *F->left);
     F->next = calloc(nl, sizeof *F->next);
+    F->plen = calloc(nl, sizeof *F->plen);
     F->nlab = nlab;
     /* 1 TiB of addresses if the file system and the address space allow it, else less */
-    for (size_t len = (size_t)1 << 40; F->at && F->left && F->next && len >= ROWS_CHUNK; len >>= 1) {
+    for (size_t len = (size_t)1 << 40; F->at && F->left && F->next && F->plen && len >= ROWS_CHUNK;
+         len >>= 1) {
         if (ftruncate(fd, (off_t)len))
             continue;
         void *p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
@@ -318,6 +387,7 @@ static int file_map(ac_lsj_file *F, const char *dir, int nlab)
     free(F->at);
     free(F->left);
     free(F->next);
+    free(F->plen);
     memset(F, 0, sizeof *F);
 #else
     (void)F, (void)dir, (void)nlab;
@@ -345,12 +415,19 @@ static void *file_room(ac_lsj_file *F, int lab, size_t need)
                mapped hole of a full disk would end the program */
             while (ok && end > F->mapalloc) {
                 size_t more = F->mapalloc + ROWS_CHUNK <= F->maplen ? ROWS_CHUNK : F->maplen - F->mapalloc;
-                if (more == 0 || posix_fallocate(F->fd, (off_t)F->mapalloc, (off_t)more))
+                if (more == 0 || lsj_reserve(F->fd, (off_t)F->mapalloc, (off_t)more))
                     ok = 0;
                 else
                     F->mapalloc += more;
             }
             if (ok) {
+                /* the piece before this one is full (the rows given out last may
+                   still be written by their threads: file_release loses nothing) */
+                if (F->release && F->plen[lab]) {
+                    size_t pend = (size_t)(F->at[lab] - F->map) + F->left[lab];
+                    file_release(F, pend - F->plen[lab], pend);
+                }
+                F->plen[lab] = piece;
                 F->at[lab] = F->map + F->mapused;
                 F->left[lab] = piece;
                 F->mapused = end;
@@ -532,14 +609,15 @@ static int by_span(const void *x, const void *y)
    w2 are about to be read, so that it reads them ahead, in the order of the
    file and what lies together in one piece (a disk reads fast in order;
    what is less than ROWS_GAP apart is read through, which costs less than
-   moving the head). sp: room for 2 nr spans. */
+   moving the head). The rows of h too when they are in the file. sp: room
+   for 3 nr spans. */
 #define ROWS_GAP ((size_t)1 << 20)
 static void rows_ahead(const ac_lsj *m, const int *row, int nr, span *sp)
 {
 #ifdef AC_LSJ_HAVE_MMAP
     static size_t page;
     const ac_lsj_file *F = &m->wfile;
-    const ac_lsj_rows *W[2] = {&m->sw, &m->sw2};
+    const ac_lsj_rows *W[3] = {&m->sw, &m->sw2, &m->sh};
     if (!F->map)
         return;
     if (!page) {
@@ -547,8 +625,8 @@ static void rows_ahead(const ac_lsj *m, const int *row, int nr, span *sp)
         page = ps > 0 ? (size_t)ps : 4096;
     }
     int ns = 0;
-    for (int k = 0; k < 2; k++)
-        for (int u = 0; W[k]->len && u < nr; u++) {
+    for (int k = 0; k < 3; k++)
+        for (int u = 0; W[k]->len && W[k]->file && u < nr; u++) {
             int i = row[u];
             if (!W[k]->len[i])
                 continue;
@@ -588,6 +666,8 @@ int ac_lsj_nextra = 0;
 void (*ac_lsj_sink)(void *ctx, int term, int i, int j, double v) = NULL;
 void *ac_lsj_sink_ctx = NULL;
 int ac_lsj_nostore = 0, ac_lsj_skip_hc = 0;
+/* set by ac_lsj_print_ls: with AC_LSJ_DISK the rows of h go to the file */
+static int ls_hfile = 0;
 
 int ac_lsj_prepare(ac_lsj *m, ac_ci *ci, char *err, int errlen)
 {
@@ -688,8 +768,12 @@ int ac_lsj_prepare(ac_lsj *m, ac_ci *ci, char *err, int errlen)
         ac_lsj_free(m);
         return fail(err, errlen, "out of memory");
     }
-    /* what the J blocks need of the rows of w and w2 without reading them */
-    if (sparse && !nostore && (have_w || have_w2)) {
+    /* AC_LSJ_DISK: w and w2 in a file; for the LS levels (ls_hfile) h */
+    const char *disk = getenv("AC_LSJ_DISK");
+    const int hdisk = sparse && !nostore && disk && *disk && ls_hfile;
+    /* what the J blocks need of the rows of w and w2 without reading them
+       (the labels also for the rows of h in a file) */
+    if (sparse && !nostore && (have_w || have_w2 || hdisk)) {
         int *all = malloc(((size_t)n + 1) * sizeof *all);
         ac_lab *labs = NULL;
         for (int i = 0; all && i < n; i++)
@@ -697,9 +781,13 @@ int ac_lsj_prepare(ac_lsj *m, ac_ci *ci, char *err, int errlen)
         m->glab = all ? label_numbers(ci, n, all, &labs, &m->nglab) : NULL;
         free(all);
         free(labs);
-        m->wcnt = m->glab ? calloc((size_t)n * (size_t)m->nglab + 1, sizeof *m->wcnt) : NULL;
-        m->wdiag = calloc(2 * (size_t)n + 1, sizeof *m->wdiag);
-        if (!m->glab || !m->wcnt || !m->wdiag) {
+        int bad = !m->glab;
+        if (!bad && (have_w || have_w2)) {
+            m->wcnt = calloc((size_t)n * (size_t)m->nglab + 1, sizeof *m->wcnt);
+            m->wdiag = calloc(2 * (size_t)n + 1, sizeof *m->wdiag);
+            bad = !m->wcnt || !m->wdiag;
+        }
+        if (bad) {
             free(ga);
             free(gp);
             free(gs);
@@ -707,9 +795,7 @@ int ac_lsj_prepare(ac_lsj *m, ac_ci *ci, char *err, int errlen)
             return fail(err, errlen, "out of memory");
         }
     }
-    /* AC_LSJ_DISK: w and w2 in a file */
-    const char *disk = getenv("AC_LSJ_DISK");
-    if (sparse && !nostore && disk && *disk && (have_w || have_w2) &&
+    if (sparse && !nostore && disk && *disk && (have_w || have_w2 || hdisk) &&
         file_map(&m->wfile, disk, m->nglab)) {
         free(ga);
         free(gp);
@@ -722,6 +808,11 @@ int ac_lsj_prepare(ac_lsj *m, ac_ci *ci, char *err, int errlen)
             m->sw.file = &m->wfile;
         if (have_w2)
             m->sw2.file = &m->wfile;
+        if (hdisk) {
+            /* each (S, L) is solved once and alone: what is written need not stay */
+            m->sh.file = &m->wfile;
+            m->wfile.release = 1;
+        }
     }
     long nunit = sparse ? (long)ng : (long)ngp, gdone = 0;
     double tstart = omp_get_wtime();
@@ -931,10 +1022,19 @@ int ac_lsj_prepare(ac_lsj *m, ac_ci *ci, char *err, int errlen)
         for (int k = 0; k < 3; k++)
             for (int i = 0; rows[k]->len && i < n; i++)
                 rows[k]->nnz += (size_t)rows[k]->len[i];
-        if (timed && m->wfile.map)
+        if (timed && m->wfile.map && !m->sh.file)
             fprintf(stderr, "AC_LSJ_DISK: w %.2f GB and w2 %.2f GB in a file of %.2f GB\n",
                     m->sw.nnz * 12 / 1073741824.0, m->sw2.nnz * 12 / 1073741824.0,
                     m->wfile.mapused / 1073741824.0);
+        if (m->sh.file) {
+            /* the last pieces */
+            file_release(&m->wfile, 0, m->wfile.mapused);
+            fprintf(stderr,
+                    "AC_LSJ_DISK: the rows of h (%zu elements, %.2f GB) in a file of %.2f GB in %s, "
+                    "%.0f s\n",
+                    m->sh.nnz, m->sh.nnz * 12 / 1073741824.0, m->wfile.mapused / 1073741824.0, disk,
+                    omp_get_wtime() - tstart);
+        }
     }
     ci->ops_evaluated += ops;
     mem_note("after ac_lsj_prepare");
@@ -1355,7 +1455,7 @@ static int jop_begin(jop *J, const ac_lsj *m, const ac_ci *ci, int tJ, int *idx)
     if (ahead) {
         rowat *ra = malloc(((size_t)dim + 1) * sizeof *ra);
         ord = malloc(((size_t)dim + 1) * sizeof *ord);
-        asp = malloc((size_t)nth * 2 * JOP_ROWS * sizeof *asp);
+        asp = malloc((size_t)nth * 3 * JOP_ROWS * sizeof *asp);
         if (!ra || !ord || !asp) {
             free(ra);
             free(ord);
@@ -1367,11 +1467,14 @@ static int jop_begin(jop *J, const ac_lsj *m, const ac_ci *ci, int tJ, int *idx)
         size_t key = 0;
         for (int r = 0; r < dim; r++) {
             int i = idx[r];
-            for (int k = 0; k < 2; k++)
+            int found = 0;
+            for (int k = 0; k < 2 && !found; k++)
                 if (W[k]->len && W[k]->len[i]) {
                     key = (size_t)((const char *)W[k]->val[i] - m->wfile.map);
-                    break;
+                    found = 1;
                 }
+            if (!found && H->file && H->len[i])
+                key = (size_t)((const char *)H->val[i] - m->wfile.map);
             ra[r].key = key, ra[r].r = r;
         }
         qsort(ra, (size_t)dim, sizeof *ra, by_rowat);
@@ -1385,10 +1488,13 @@ static int jop_begin(jop *J, const ac_lsj *m, const ac_ci *ci, int tJ, int *idx)
         double tp = omp_get_wtime();
         if (pass && ahead && getenv("AC_TIME")) {
             size_t ne = 0;
-            for (int r = 0; r < dim; r++)
+            for (int r = 0; r < dim; r++) {
                 for (int k = 0; k < 2; k++)
                     if (W[k]->len)
                         ne += (size_t)W[k]->len[idx[r]];
+                if (H->file)
+                    ne += (size_t)H->len[idx[r]];
+            }
             fprintf(stderr, "J = %d/2: the rows of the block in the file: %.2f GB\n", tJ,
                     ne * 12 / 1073741824.0);
             io_note("  before the fill");
@@ -1421,7 +1527,7 @@ static int jop_begin(jop *J, const ac_lsj *m, const ac_ci *ci, int tJ, int *idx)
                         int o0 = r0 + a * JOP_ROWS;
                         if (o0 < dim)
                             rows_ahead(m, ord + o0, dim - o0 < JOP_ROWS ? dim - o0 : JOP_ROWS,
-                                       asp + (size_t)t * 2 * JOP_ROWS);
+                                       asp + (size_t)t * 3 * JOP_ROWS);
                     }
                 }
                 if (pass)
@@ -4266,13 +4372,18 @@ int ac_lsj_print_ls(FILE *out, ac_ci *ci, int nlev, char *err, int errlen)
     outsink os;
     memset(&os, 0, sizeof os);
     double t0 = omp_get_wtime();
+    /* AC_LSJ_DISK: the rows of h in a file, by (S, L); a block reads its own */
+    ls_hfile = 1;
     int pe = ac_lsj_prepare(&m, ci, err, errlen);
+    ls_hfile = 0;
     ci->in = in0;
     ac_lsj_nextra = nextra0;
     if (pe)
         return -1;
     if (getenv("AC_TIME"))
         fprintf(stderr, "ac_lsj_prepare: %.2f s\n", omp_get_wtime() - t0);
+    const int hfile = m.sh.file != NULL;
+    double tls = omp_get_wtime();
     int n = ci->ncsf, rc = -1, nlab = 0;
     int *idx = malloc((size_t)n * sizeof *idx), *lab = NULL;
     double *H = m.sparse ? NULL : malloc((size_t)n * n * sizeof *H);
@@ -4317,6 +4428,9 @@ int ac_lsj_print_ls(FILE *out, ac_ci *ci, int nlev, char *err, int errlen)
         int e = solve_block(&m, ci, labs[x].ts + labs[x].tl, nl, idx, &H, w, res, &dim, &it, err,
                             errlen);
         ls_block = 0;
+        /* the rows of this (S, L) are not read again */
+        if (hfile)
+            file_release(&m.wfile, 0, m.wfile.mapused);
         if (e)
             goto out;
         int nd = nl < dim ? nl : dim;
@@ -4343,6 +4457,21 @@ int ac_lsj_print_ls(FILE *out, ac_ci *ci, int nlev, char *err, int errlen)
                 os.blk[idx[p]] = b, os.pos[idx[p]] = p;
         }
     }
+    if (hfile) {
+        double rd = proc_number("/proc/self/io", "read_bytes:");
+        double hwm = proc_number("/proc/self/status", "VmHWM:");
+        fprintf(stderr, "AC_LSJ_DISK: the LS levels from the rows in the file: %.0f s", omp_get_wtime() - tls);
+        if (rd >= 0.0)
+            fprintf(stderr, "; read from the disk so far %.2f GB", rd / 1073741824.0);
+        if (hwm >= 0.0)
+            fprintf(stderr, "; highest memory so far %.2f GB", hwm / 1048576.0);
+        fprintf(stderr, "\n");
+    }
+    /* the matrix of the first pass is done with: the second pass keeps
+       nothing and needs the levels only */
+    ac_lsj_free(&m);
+    free(H);
+    H = NULL;
     /* the second pass: the other terms (and AC_LSJ_HC again for dumpmat) go
        to the files; nothing is stored */
     if ((want_proj && others) || want_mat) {

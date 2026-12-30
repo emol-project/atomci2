@@ -1,5 +1,48 @@
 # Changes
 
+## 1.2.0
+
+An agent skill for the identification of levels, tables of orbitals and pair
+densities, less memory for `acfs ... ls`, and the C tools on macOS.
+
+### New
+
+- **Agent skill** `skills/atomci2-term-id`, with `AGENTS.md`: a coding agent on
+  the user's machine builds ATOMCI2, runs the calculations and assigns
+  measured levels of 3d-element ions to configurations and LS terms. Its
+  tools are in `scripts/cahf`: `cahf` (average-of-configuration orbitals),
+  `atomci_id` (tape, configuration lists, runs) and `bse2atomci` (basis
+  sets). What was tested, and what not, is in README.md.
+- `acorb` (C, `c/build/acorb`) and `scripts/acorb/acorb.py`: the radial
+  functions R(r), rR(r) and r²R²(r) of the basis functions, of the orbitals of
+  TR and of any vector set of the vector file (HF, MCSCF, natural orbitals),
+  with the radial density, as tables for plotting programs, and their norms,
+  moments and nodes in JSON. `acorb.py` also takes the occupation numbers from
+  the printed output and subtracts two densities. `docs/ORBITAL_EXPORT.md`;
+  check `make -C c check-acorb`.
+- `ac2rdm` and `acpair` (C): the spin-summed two-particle density of a CI
+  state from `fort.15` and `fort.16`, and from it the distribution of the angle
+  between two electrons, the correlation hole around an electron at a given
+  radius and the radial pair density, with differences from a second density
+  (Hartree-Fock). `docs/PAIR_DENSITY.md`; check `make -C c check-pair`.
+- `acfs ... ls` with `AC_LSJ_DISK=<directory>`: the rows of the Hamiltonian
+  matrix are kept in a file, together by total (S, L); each (S, L) block reads
+  its own rows. The levels and the files are the same (manual, 4.8).
+
+### Changed and corrected
+
+- `acfs ... ls`: the Hamiltonian matrix of the first pass is freed before the
+  second pass (`proj`, `dumpmat`), which never used it. The highest memory of
+  `ls` + `proj` is now the larger of the two passes, not their sum.
+- The C tools build on macOS (Apple clang without OpenMP, or Homebrew gcc).
+- `c/examples/run_examples.sh` no longer needs `bc`, which a minimal Linux
+  installation does not have.
+- Fortran, `FACTOR` (`src/wt9x.fpl`): the test that a shell before the first
+  operator is in the same state in bra and ket compared the bra with itself.
+  No result of ATOMCI changes: `SMAT` never asks for such an element. Only a
+  program that calls `SHMS` directly could get a nonzero value where 0 is
+  right. New check: `make check-l2-spectator`.
+
 ## 1.1.2
 
 `acfs` and `acterms` check the configuration list. Nothing else is changed;

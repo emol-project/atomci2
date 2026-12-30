@@ -50,6 +50,23 @@ This path stores no matrix of the terms, so its memory stays small; the time
 grows with the number of CSF pairs that the terms connect (3.9 × 10⁹ of
 5.2 × 10⁹ at 102001 CSFs).
 
+After 1.1.0 (not released; machine A with `OMP_NUM_THREADS=8`, lists made for
+the measurement in the same way): the matrix of the first pass is freed
+before the second, and `AC_LSJ_DISK` with `ls` keeps its rows in a file.
+
+| CSFs | Run | In memory | `AC_LSJ_DISK` |
+|---|---|---|---|
+| 325500 | `ls` (levels only) | 313 s, 4.20 GB | 314 s, 1.33 GB |
+| 491028 | `ls` (levels only) | 585 s, 5.77 GB | 587 s, 1.66 GB |
+| 325500 | `ls proj so2 ss` | not run | 3.9 h, 3.47 GB |
+
+The printed levels are the same both ways. The rows of the first pass take
+3.4 GB at 325500 and 4.7 GB at 491028 CSFs; both files stayed in the file
+cache of the system (nothing was read back from the disk), so a file larger
+than the memory was not measured. In the run with `proj` the first pass took
+311 s and the second 13567 s; its 3.47 GB is the memory of the second pass,
+which keeps no matrix (tables of the threads; not broken down further).
+
 ## 2. Settings that matter
 
 - **Threads.** `OMP_NUM_THREADS`. The reduced matrices and the second pass
@@ -60,7 +77,9 @@ grows with the number of CSF pairs that the terms connect (3.9 × 10⁹ of
 - **`AC_LSJ_DISK=<directory>`** with `so2` or `ss` when the reduced matrices
   and the largest J block do not fit in memory together. The system then
   drops pages of the file instead of swapping. The J blocks themselves stay
-  in memory.
+  in memory. With `ls` (after 1.1.0) the same variable puts the rows of the
+  first pass in the file; that is the part of `ls` + `proj` that grows
+  fastest with the list.
 - **`AC_FC_LIMIT_MB`** (default 128, per thread): the kept shell factors of
   the two-electron terms. They are dropped and built again whenever they
   pass the limit, which costs time on lists with an open d shell and many
