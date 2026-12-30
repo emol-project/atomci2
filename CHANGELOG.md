@@ -1,5 +1,30 @@
 # Changes
 
+## 1.2.1
+
+The agent skill gets the step from computed to measured levels. The programs
+(Fortran ATOMCI, C tools, `scripts/cahf`, `heff/`) are as in 1.2.0.
+
+### New
+
+- `skills/atomci2-term-id/scripts/`: `match_levels.py` (one shift per
+  configuration, optimal assignment per parity and J, from `level1.json` with
+  or without `--fine`), `check_assign.py` (offset consistency within each
+  term, interval rule, proposed swaps of same-J pairs, comparison with a
+  second orbital set, a draft with proposed confidences), `make_answer.py`
+  (answer file with checks and counts) and `make_table.py` (per-level table
+  for the report). They read only the JSON outputs of `atomci_id run`.
+- `skills/atomci2-term-id/references/matching.md`: the procedure for these
+  scripts, from the choice of anchors to the report; SKILL.md points to it.
+- `skills/atomci2-term-id/benchmarks/matching_cr3/`: Cr III (168 levels), the
+  stored level-0/level-1 outputs of two orbital sets, the anchors and the
+  expected identification; `check.py` runs the scripts on them in seconds, or
+  on your own run of the same calculation.
+
+### Changed
+
+- `references/install.md`: build without `make -j`.
+
 ## 1.2.0
 
 An agent skill for the identification of levels, tables of orbitals and pair

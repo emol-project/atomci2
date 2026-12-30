@@ -1,0 +1,2974 @@
+{
+ "schema": 1,
+ "kind": "level1",
+ "unit": "cm-1",
+ "zero": "lowest level-0 LS term (as level0.json)",
+ "zero_hartree": -1042.533000316339,
+ "fine": false,
+ "note": "all configurations of one parity together; no configuration labels",
+ "parities": [
+  {
+   "odd": false,
+   "configurations": 303,
+   "nlev": 10,
+   "emax": 246459,
+   "csf": 29157,
+   "terms": [
+    {
+     "term": "5D",
+     "energy": -38275.52,
+     "configurations": {
+      "3d4": 0.9651,
+      "other": 0.0349
+     }
+    },
+    {
+     "term": "3P",
+     "energy": -20474.29,
+     "configurations": {
+      "3d2 4s2": 0.0002,
+      "3d3 4s1": 0.0003,
+      "3d4": 0.9555,
+      "other": 0.044
+     }
+    },
+    {
+     "term": "3H",
+     "energy": -19459.52,
+     "configurations": {
+      "3d4": 0.9607,
+      "other": 0.0393
+     }
+    },
+    {
+     "term": "3F",
+     "energy": -19049.68,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d3 4s1": 0.0002,
+      "3d4": 0.9568,
+      "other": 0.0429
+     }
+    },
+    {
+     "term": "3G",
+     "energy": -16428.39,
+     "configurations": {
+      "3d4": 0.9569,
+      "other": 0.0431
+     }
+    },
+    {
+     "term": "1G",
+     "energy": -12046.7,
+     "configurations": {
+      "3d2 4s2": 0.0002,
+      "3d4": 0.9542,
+      "other": 0.0456
+     }
+    },
+    {
+     "term": "3D",
+     "energy": -11973.06,
+     "configurations": {
+      "3d4": 0.9529,
+      "other": 0.047
+     }
+    },
+    {
+     "term": "1S",
+     "energy": -10700.99,
+     "configurations": {
+      "3d2 4s2": 0.0002,
+      "3d4": 0.9492,
+      "other": 0.0506
+     }
+    },
+    {
+     "term": "1I",
+     "energy": -10077.5,
+     "configurations": {
+      "3d4": 0.9595,
+      "other": 0.0405
+     }
+    },
+    {
+     "term": "1D",
+     "energy": -4939.59,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d3 4s1": 0.0005,
+      "3d4": 0.9519,
+      "other": 0.0476
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 138.61,
+     "configurations": {
+      "3d3 4s1": 0.0002,
+      "3d4": 0.9501,
+      "other": 0.0497
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 6268.81,
+     "configurations": {
+      "3d2 4s2": 0.0006,
+      "3d3 4s1": 0.0004,
+      "3d4": 0.9431,
+      "other": 0.0559
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 6387.74,
+     "configurations": {
+      "3d2 4s2": 0.0004,
+      "3d3 4s1": 0.0007,
+      "3d4": 0.9442,
+      "other": 0.0547
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 11909.26,
+     "configurations": {
+      "3d3 4s1": 0.9684,
+      "other": 0.0316
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 13492.58,
+     "configurations": {
+      "3d2 4s2": 0.0004,
+      "3d3 4s1": 0.0007,
+      "3d4": 0.944,
+      "other": 0.0549
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 19043.43,
+     "configurations": {
+      "3d3 4s1": 0.9623,
+      "3d4": 0.0005,
+      "other": 0.0372
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 25296.04,
+     "configurations": {
+      "3d3 4s1": 0.9655,
+      "other": 0.0345
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 28999.22,
+     "configurations": {
+      "3d3 4s1": 0.9668,
+      "other": 0.0331
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 29396.78,
+     "configurations": {
+      "3d2 4s2": 0.0008,
+      "3d3 4s1": 0.0034,
+      "3d4": 0.9304,
+      "other": 0.0654
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 32298.03,
+     "configurations": {
+      "3d3 4s1": 0.9583,
+      "3d4": 0.001,
+      "other": 0.0407
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 32634.05,
+     "configurations": {
+      "3d3 4s1": 0.9637,
+      "3d4": 0.0008,
+      "other": 0.0355
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 33019.35,
+     "configurations": {
+      "3d3 4s1": 0.9656,
+      "3d4": 0.0002,
+      "other": 0.0342
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 33770.74,
+     "configurations": {
+      "3d3 4s1": 0.964,
+      "other": 0.0359
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 35161.28,
+     "configurations": {
+      "3d3 4s1": 0.968,
+      "other": 0.032
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 36439.05,
+     "configurations": {
+      "3d3 4s1": 0.9622,
+      "other": 0.0378
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 37405.89,
+     "configurations": {
+      "3d3 4s1": 0.9579,
+      "3d4": 0.0038,
+      "other": 0.0383
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 38750.88,
+     "configurations": {
+      "3d3 4s1": 0.9654,
+      "other": 0.0346
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 47818.13,
+     "configurations": {
+      "3d3 4s1": 0.9639,
+      "other": 0.0361
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 48422.43,
+     "configurations": {
+      "3d2 4s2": 0.0014,
+      "3d4": 0.9245,
+      "other": 0.0741
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 51205.4,
+     "configurations": {
+      "3d3 4s1": 0.9599,
+      "3d4": 0.0003,
+      "other": 0.0398
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 65916.62,
+     "configurations": {
+      "3d3 4s1": 0.9588,
+      "other": 0.0412
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 69318.78,
+     "configurations": {
+      "3d3 4s1": 0.9552,
+      "3d4": 0.0002,
+      "other": 0.0446
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 112069.36,
+     "configurations": {
+      "3d2 4s2": 0.9079,
+      "3d4": 0.0008,
+      "other": 0.0913
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 124848.99,
+     "configurations": {
+      "3d2 4s2": 0.9086,
+      "3d4": 0.0009,
+      "other": 0.0905
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 126651.43,
+     "configurations": {
+      "3d2 4s2": 0.905,
+      "3d4": 0.0006,
+      "other": 0.0944
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 133468.03,
+     "configurations": {
+      "3d2 4s2": 0.9091,
+      "3d4": 0.0006,
+      "other": 0.0903
+     }
+    },
+    {
+     "term": "5H",
+     "energy": 140950.25,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 141053.74,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 141711.34,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 141981.18,
+     "configurations": {
+      "3d4": 0.0006,
+      "other": 0.9994
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 142039.66,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 145228.85,
+     "configurations": {
+      "3d2 4s2": 0.0016,
+      "3d3 4s1": 0.0007,
+      "3d4": 0.0021,
+      "other": 0.9957
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 145406.26,
+     "configurations": {
+      "3d4": 0.0018,
+      "other": 0.9982
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 145921.77,
+     "configurations": {
+      "3d4": 0.0021,
+      "other": 0.9979
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 146371.72,
+     "configurations": {
+      "3d2 4s2": 0.0004,
+      "3d3 4s1": 0.0001,
+      "3d4": 0.0029,
+      "other": 0.9966
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 147963.29,
+     "configurations": {
+      "3d4": 0.0014,
+      "other": 0.9986
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 150762.51,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 152529.97,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 159236.75,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 159322.16,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 159445.42,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 159543.52,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 159742.12,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 159918.75,
+     "configurations": {
+      "3d4": 0.0003,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 160302.22,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "3d4": 0.0002,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 160692.23,
+     "configurations": {
+      "3d3 4s1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 161526.37,
+     "configurations": {
+      "3d4": 0.0005,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 161844.83,
+     "configurations": {
+      "3d2 4s2": 0.9074,
+      "3d4": 0.0015,
+      "other": 0.0911
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 162120.2,
+     "configurations": {
+      "3d4": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 162199.32,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d3 4s1": 0.0001,
+      "3d4": 0.001,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 162291.0,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "3d4": 0.0009,
+      "other": 0.9988
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 162293.31,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d3 4s1": 0.0009,
+      "3d4": 0.0011,
+      "other": 0.9979
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 162988.47,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "3d4": 0.0005,
+      "other": 0.9992
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 164146.56,
+     "configurations": {
+      "3d2 4s2": 0.0004,
+      "3d3 4s1": 0.0003,
+      "3d4": 0.0016,
+      "other": 0.9977
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 164271.09,
+     "configurations": {
+      "3d2 4s2": 0.0004,
+      "3d4": 0.0015,
+      "other": 0.9981
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 164350.85,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 164409.44,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 164452.32,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 165654.96,
+     "configurations": {
+      "3d3 4s1": 0.0007,
+      "other": 0.9993
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 165696.5,
+     "configurations": {
+      "3d3 4s1": 0.0007,
+      "other": 0.9992
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 165903.84,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 166435.78,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3K",
+     "energy": 166441.61,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 167215.55,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 167264.9,
+     "configurations": {
+      "3d3 4s1": 0.0005,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1K",
+     "energy": 167367.99,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 167613.53,
+     "configurations": {
+      "3d2 4s2": 0.0002,
+      "3d4": 0.0003,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 167807.09,
+     "configurations": {
+      "3d4": 0.0012,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 167825.99,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 167855.83,
+     "configurations": {
+      "3d2 4s2": 0.0005,
+      "3d4": 0.001,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 167945.98,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 168972.96,
+     "configurations": {
+      "3d2 4s2": 0.0007,
+      "3d3 4s1": 0.0001,
+      "3d4": 0.0006,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 169017.82,
+     "configurations": {
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 169198.23,
+     "configurations": {
+      "3d3 4s1": 0.0002,
+      "3d4": 0.0003,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 169711.61,
+     "configurations": {
+      "3d4": 0.001,
+      "other": 0.999
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 170011.31,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "3d4": 0.0012,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 172007.95,
+     "configurations": {
+      "3d4": 0.0012,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 172452.35,
+     "configurations": {
+      "3d4": 0.0018,
+      "other": 0.9982
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 173356.33,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 173591.74,
+     "configurations": {
+      "3d2 4s2": 0.0003,
+      "3d3 4s1": 0.0002,
+      "3d4": 0.004,
+      "other": 0.9956
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 174143.62,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d4": 0.0033,
+      "other": 0.9965
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 174267.48,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 174298.72,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 174357.25,
+     "configurations": {
+      "3d4": 0.0032,
+      "other": 0.9968
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 174735.93,
+     "configurations": {
+      "3d3 4s1": 0.0002,
+      "3d4": 0.0028,
+      "other": 0.9971
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 175283.18,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 176206.21,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 177747.37,
+     "configurations": {
+      "3d2 4s2": 0.0007,
+      "3d4": 0.0035,
+      "other": 0.9958
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 183502.77,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 183640.95,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 183824.71,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 183882.1,
+     "configurations": {
+      "3d3 4s1": 0.0004,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 183980.81,
+     "configurations": {
+      "3d3 4s1": 0.0006,
+      "3d4": 0.0001,
+      "other": 0.9993
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 186124.53,
+     "configurations": {
+      "3d4": 0.0014,
+      "other": 0.9986
+     }
+    },
+    {
+     "term": "5H",
+     "energy": 187488.37,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 187672.1,
+     "configurations": {
+      "3d3 4s1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 188137.38,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 188328.76,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 189448.01,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d3 4s1": 0.001,
+      "3d4": 0.0032,
+      "other": 0.9957
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 189646.3,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 189671.83,
+     "configurations": {
+      "3d2 4s2": 0.0001,
+      "3d4": 0.003,
+      "other": 0.9968
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 190529.29,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 192823.04,
+     "configurations": {
+      "3d4": 0.0015,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 193403.58,
+     "configurations": {
+      "3d4": 0.0018,
+      "other": 0.9982
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 194678.16,
+     "configurations": {
+      "3d4": 0.0012,
+      "other": 0.9988
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 204251.22,
+     "configurations": {
+      "3d3 4s1": 0.0003,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 205762.18,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 205991.09,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 206125.66,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 206226.71,
+     "configurations": {
+      "3d4": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 206269.94,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 206534.46,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 206770.84,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 206772.19,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 206840.64,
+     "configurations": {
+      "3d4": 0.0002,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 207179.29,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 207491.1,
+     "configurations": {
+      "other": 1.0
+     }
+    }
+   ],
+   "missing": {
+    "terms": {}
+   }
+  },
+  {
+   "odd": true,
+   "configurations": 353,
+   "nlev": 16,
+   "emax": 221875,
+   "csf": 68947,
+   "terms": [
+    {
+     "term": "5G",
+     "energy": 53502.85,
+     "configurations": {
+      "3d3 4p1": 0.9665,
+      "other": 0.0334
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 56192.17,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.9658,
+      "other": 0.0337
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 56206.48,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "3d3 4p1": 0.9655,
+      "other": 0.0341
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 56538.09,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0019,
+      "3d3 4p1": 0.9631,
+      "other": 0.035
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 58934.93,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "3d3 4p1": 0.9625,
+      "other": 0.0371
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 60774.64,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0028,
+      "3d3 4p1": 0.9596,
+      "other": 0.0376
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 67875.48,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "3d3 4p1": 0.9642,
+      "other": 0.0356
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 68604.45,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0009,
+      "3d3 4p1": 0.9623,
+      "other": 0.0368
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 68764.9,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.9637,
+      "other": 0.0359
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 70017.0,
+     "configurations": {
+      "3d3 4p1": 0.9664,
+      "other": 0.0336
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 71570.73,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "3d3 4p1": 0.9648,
+      "other": 0.0348
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 71669.53,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.9638,
+      "other": 0.0356
+     }
+    },
+    {
+     "term": "5S",
+     "energy": 72282.67,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0007,
+      "3d3 4p1": 0.9625,
+      "other": 0.0367
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 72729.99,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0014,
+      "3d3 4p1": 0.9637,
+      "other": 0.0349
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 72982.27,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0018,
+      "3d3 4p1": 0.9626,
+      "other": 0.0356
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 73251.94,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0007,
+      "3d3 4p1": 0.9641,
+      "other": 0.0352
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 73428.17,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0022,
+      "3d3 4p1": 0.963,
+      "other": 0.0348
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 73903.81,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0015,
+      "3d3 4p1": 0.9631,
+      "other": 0.0353
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 74352.71,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0007,
+      "3d3 4p1": 0.9644,
+      "other": 0.0349
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 74666.25,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0035,
+      "3d3 4p1": 0.9568,
+      "other": 0.0397
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 76014.27,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.9621,
+      "other": 0.0374
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 76120.45,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "3d3 4p1": 0.967,
+      "other": 0.0328
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 76390.04,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0032,
+      "3d3 4p1": 0.9604,
+      "other": 0.0364
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 76456.82,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "3d3 4p1": 0.9618,
+      "other": 0.0371
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 76462.51,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0012,
+      "3d3 4p1": 0.9617,
+      "other": 0.0371
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 77605.28,
+     "configurations": {
+      "3d3 4p1": 0.9669,
+      "other": 0.0331
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 78161.96,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0023,
+      "3d3 4p1": 0.9604,
+      "other": 0.0374
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 79103.66,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0009,
+      "3d3 4p1": 0.9605,
+      "other": 0.0386
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 79442.47,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0018,
+      "3d3 4p1": 0.9584,
+      "other": 0.0398
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 79681.6,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0021,
+      "3d3 4p1": 0.9645,
+      "other": 0.0335
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 79959.66,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "3d3 4p1": 0.9622,
+      "other": 0.0367
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 80342.1,
+     "configurations": {
+      "3d3 4p1": 0.9647,
+      "other": 0.0353
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 80386.61,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0041,
+      "3d3 4p1": 0.9514,
+      "other": 0.0445
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 81328.13,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0039,
+      "3d3 4p1": 0.9622,
+      "other": 0.0339
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 82005.98,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0061,
+      "3d3 4p1": 0.9545,
+      "other": 0.0394
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 82544.86,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0009,
+      "3d3 4p1": 0.9583,
+      "other": 0.0408
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 89381.99,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0014,
+      "3d3 4p1": 0.9626,
+      "other": 0.0359
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 91384.66,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.9629,
+      "other": 0.0366
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 92707.86,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0029,
+      "3d3 4p1": 0.9595,
+      "other": 0.0375
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 92971.21,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0029,
+      "3d3 4p1": 0.9599,
+      "other": 0.0372
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 94028.25,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0033,
+      "3d3 4p1": 0.957,
+      "other": 0.0397
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 95292.68,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0031,
+      "3d3 4p1": 0.9563,
+      "other": 0.0406
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 107945.38,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0027,
+      "3d3 4p1": 0.9573,
+      "other": 0.04
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 109368.07,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0016,
+      "3d3 4p1": 0.956,
+      "other": 0.0424
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 109982.72,
+     "configurations": {
+      "3d2 4s1 4p1": 0.001,
+      "3d3 4p1": 0.9586,
+      "other": 0.0403
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 112211.35,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0046,
+      "3d3 4p1": 0.9553,
+      "other": 0.0401
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 112522.6,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0041,
+      "3d3 4p1": 0.9529,
+      "other": 0.043
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 117655.66,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0043,
+      "3d3 4p1": 0.9506,
+      "other": 0.0451
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 144447.65,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9222,
+      "other": 0.0777
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 145360.8,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9206,
+      "3d3 4p1": 0.0005,
+      "other": 0.0789
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 147715.39,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9213,
+      "3d3 4p1": 0.0007,
+      "other": 0.0781
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 149853.92,
+     "configurations": {
+      "3d2 4s1 4p1": 0.92,
+      "3d3 4p1": 0.0008,
+      "other": 0.0792
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 151235.84,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9195,
+      "3d3 4p1": 0.0009,
+      "other": 0.0797
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 152534.54,
+     "configurations": {
+      "3d2 4s1 4p1": 0.922,
+      "3d3 4p1": 0.0007,
+      "other": 0.0773
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 153033.46,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9205,
+      "3d3 4p1": 0.0007,
+      "other": 0.0788
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 153602.94,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9188,
+      "3d3 4p1": 0.0008,
+      "other": 0.0804
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 156937.94,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9221,
+      "3d3 4p1": 0.001,
+      "other": 0.0769
+     }
+    },
+    {
+     "term": "5S",
+     "energy": 157562.68,
+     "configurations": {
+      "3d2 4s1 4p1": 0.916,
+      "3d3 4p1": 0.0005,
+      "other": 0.0834
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 158308.79,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9136,
+      "3d3 4p1": 0.0004,
+      "other": 0.086
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 159466.0,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9115,
+      "3d3 4p1": 0.0003,
+      "other": 0.0882
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 160267.76,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9168,
+      "3d3 4p1": 0.0001,
+      "other": 0.0831
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 160920.21,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9216,
+      "3d3 4p1": 0.0006,
+      "other": 0.0779
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 161158.19,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9195,
+      "3d3 4p1": 0.0004,
+      "other": 0.08
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 163100.52,
+     "configurations": {
+      "3d2 4s1 4p1": 0.922,
+      "3d3 4p1": 0.0005,
+      "other": 0.0775
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 163142.19,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9244,
+      "3d3 4p1": 0.0002,
+      "other": 0.0753
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 165944.34,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "3d3 4p1": 0.0002,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 166143.74,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8978,
+      "3d3 4p1": 0.0004,
+      "other": 0.1018
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 166765.81,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0447,
+      "3d3 4p1": 0.0005,
+      "other": 0.9549
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 166798.35,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0084,
+      "other": 0.9916
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 166883.26,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0017,
+      "other": 0.9983
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 167724.25,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0837,
+      "3d3 4p1": 0.0004,
+      "other": 0.9159
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 167791.92,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0302,
+      "3d3 4p1": 0.0004,
+      "other": 0.9693
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 168352.57,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9181,
+      "3d3 4p1": 0.001,
+      "other": 0.0809
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 171248.17,
+     "configurations": {
+      "3d2 4s1 4p1": 0.922,
+      "3d3 4p1": 0.0011,
+      "other": 0.0769
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 171505.46,
+     "configurations": {
+      "3d2 4s1 4p1": 0.926,
+      "3d3 4p1": 0.0002,
+      "other": 0.0738
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 172048.87,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9214,
+      "3d3 4p1": 0.0013,
+      "other": 0.0773
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 174991.36,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8586,
+      "3d3 4p1": 0.0031,
+      "other": 0.1383
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 175138.1,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9214,
+      "3d3 4p1": 0.0015,
+      "other": 0.0771
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 175203.64,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8429,
+      "3d3 4p1": 0.0027,
+      "other": 0.1544
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 176399.91,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8663,
+      "3d3 4p1": 0.0024,
+      "other": 0.1313
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 177047.15,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8059,
+      "3d3 4p1": 0.0049,
+      "other": 0.1892
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 182524.1,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "other": 0.9988
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 182762.66,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0224,
+      "3d3 4p1": 0.0003,
+      "other": 0.9773
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 182901.15,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.0001,
+      "other": 0.9994
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 183145.39,
+     "configurations": {
+      "3d3 4p1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 183205.99,
+     "configurations": {
+      "3d2 4s1 4p1": 0.1907,
+      "3d3 4p1": 0.0004,
+      "other": 0.8089
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 183369.25,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0073,
+      "3d3 4p1": 0.0002,
+      "other": 0.9926
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 183687.53,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0231,
+      "other": 0.9769
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 183826.99,
+     "configurations": {
+      "3d2 4s1 4p1": 0.3733,
+      "3d3 4p1": 0.0008,
+      "other": 0.6259
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 184183.36,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0042,
+      "3d3 4p1": 0.0002,
+      "other": 0.9956
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 184261.18,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0236,
+      "3d3 4p1": 0.0007,
+      "other": 0.9758
+     }
+    },
+    {
+     "term": "5S",
+     "energy": 184334.86,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0013,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 184991.34,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0428,
+      "3d3 4p1": 0.0013,
+      "other": 0.956
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 186576.22,
+     "configurations": {
+      "3d2 4s1 4p1": 0.6434,
+      "3d3 4p1": 0.0026,
+      "other": 0.354
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 187432.54,
+     "configurations": {
+      "3d2 4s1 4p1": 0.4108,
+      "3d3 4p1": 0.0015,
+      "other": 0.5878
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 187778.04,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0017,
+      "3d3 4p1": 0.0004,
+      "other": 0.9979
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 188143.55,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0013,
+      "3d3 4p1": 0.0002,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 188504.23,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0546,
+      "3d3 4p1": 0.0003,
+      "other": 0.9452
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 188763.51,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0511,
+      "3d3 4p1": 0.0009,
+      "other": 0.948
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 188860.0,
+     "configurations": {
+      "3d2 4s1 4p1": 0.6626,
+      "3d3 4p1": 0.003,
+      "other": 0.3344
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 188862.36,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0033,
+      "3d3 4p1": 0.0002,
+      "other": 0.9965
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 188875.8,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0352,
+      "3d3 4p1": 0.0002,
+      "other": 0.9646
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 188983.0,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 189286.59,
+     "configurations": {
+      "3d2 4s1 4p1": 0.1228,
+      "3d3 4p1": 0.0003,
+      "other": 0.8769
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 189895.32,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 189943.35,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0159,
+      "3d3 4p1": 0.0005,
+      "other": 0.9836
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 190073.72,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8378,
+      "3d3 4p1": 0.0032,
+      "other": 0.159
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 190338.43,
+     "configurations": {
+      "3d2 4s1 4p1": 0.307,
+      "3d3 4p1": 0.0014,
+      "other": 0.6917
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 190341.18,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0119,
+      "3d3 4p1": 0.0004,
+      "other": 0.9877
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 190545.67,
+     "configurations": {
+      "3d2 4s1 4p1": 0.002,
+      "3d3 4p1": 0.0002,
+      "other": 0.9978
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 190547.85,
+     "configurations": {
+      "3d2 4s1 4p1": 0.4018,
+      "3d3 4p1": 0.0048,
+      "other": 0.5934
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 190838.76,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0574,
+      "3d3 4p1": 0.0003,
+      "other": 0.9423
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 191532.79,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0068,
+      "3d3 4p1": 0.0003,
+      "other": 0.9929
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 191695.91,
+     "configurations": {
+      "3d2 4s1 4p1": 0.043,
+      "3d3 4p1": 0.0005,
+      "other": 0.9566
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 191963.09,
+     "configurations": {
+      "3d2 4s1 4p1": 0.6041,
+      "3d3 4p1": 0.0025,
+      "other": 0.3935
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 192909.6,
+     "configurations": {
+      "3d2 4s1 4p1": 0.1638,
+      "3d3 4p1": 0.0014,
+      "other": 0.8348
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 193568.87,
+     "configurations": {
+      "3d2 4s1 4p1": 0.23,
+      "3d3 4p1": 0.0027,
+      "other": 0.7673
+     }
+    },
+    {
+     "term": "5S",
+     "energy": 194923.9,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0009,
+      "3d3 4p1": 0.0004,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "5I",
+     "energy": 194977.23,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5H",
+     "energy": 195748.74,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 195801.68,
+     "configurations": {
+      "3d2 4s1 4p1": 0.7236,
+      "3d3 4p1": 0.0045,
+      "other": 0.2719
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 195896.25,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 196095.9,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0009,
+      "other": 0.999
+     }
+    },
+    {
+     "term": "3D",
+     "energy": 196365.8,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0333,
+      "3d3 4p1": 0.0004,
+      "other": 0.9663
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 196960.23,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0092,
+      "3d3 4p1": 0.0004,
+      "other": 0.9905
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 197020.36,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 197035.56,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 197136.18,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0003,
+      "3d3 4p1": 0.0003,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 197496.83,
+     "configurations": {
+      "3d2 4s1 4p1": 0.8445,
+      "3d3 4p1": 0.0011,
+      "other": 0.1544
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 197556.33,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 197702.65,
+     "configurations": {
+      "3d2 4s1 4p1": 0.1622,
+      "3d3 4p1": 0.0019,
+      "other": 0.8358
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 198316.18,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0737,
+      "3d3 4p1": 0.0006,
+      "other": 0.9257
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 198473.29,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0107,
+      "3d3 4p1": 0.0004,
+      "other": 0.9889
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 199980.27,
+     "configurations": {
+      "3d2 4s1 4p1": 0.811,
+      "3d3 4p1": 0.0042,
+      "other": 0.1848
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 200175.29,
+     "configurations": {
+      "3d2 4s1 4p1": 0.9185,
+      "3d3 4p1": 0.0006,
+      "other": 0.0809
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 204954.04,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0007,
+      "3d3 4p1": 0.0002,
+      "other": 0.999
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 205505.4,
+     "configurations": {
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 206073.38,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0151,
+      "3d3 4p1": 0.0007,
+      "other": 0.9842
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 206446.05,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0071,
+      "3d3 4p1": 0.0011,
+      "other": 0.9919
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 206765.47,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0533,
+      "3d3 4p1": 0.0008,
+      "other": 0.9459
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 211607.75,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 211775.81,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0008,
+      "3d3 4p1": 0.0001,
+      "other": 0.999
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 212281.92,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3K",
+     "energy": 212367.32,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 212428.81,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 212482.16,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 212546.01,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0001,
+      "3d3 4p1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 212967.11,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "other": 0.9989
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 213180.72,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0088,
+      "3d3 4p1": 0.0005,
+      "other": 0.9906
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 213412.71,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0061,
+      "3d3 4p1": 0.0004,
+      "other": 0.9935
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 213487.5,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "3d3 4p1": 0.0002,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 213717.14,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0006,
+      "3d3 4p1": 0.0005,
+      "other": 0.9988
+     }
+    },
+    {
+     "term": "3F",
+     "energy": 213767.96,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0006,
+      "3d3 4p1": 0.0002,
+      "other": 0.9992
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 213834.7,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0079,
+      "other": 0.992
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 213878.12,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0062,
+      "3d3 4p1": 0.0002,
+      "other": 0.9936
+     }
+    },
+    {
+     "term": "1K",
+     "energy": 214036.22,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 214480.58,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0012,
+      "3d3 4p1": 0.0002,
+      "other": 0.9987
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 215070.64,
+     "configurations": {
+      "3d2 4s1 4p1": 0.01,
+      "3d3 4p1": 0.0012,
+      "other": 0.9888
+     }
+    },
+    {
+     "term": "3K",
+     "energy": 217100.9,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 217528.59,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "3d3 4p1": 0.0001,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 217569.06,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0062,
+      "3d3 4p1": 0.0004,
+      "other": 0.9934
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 217695.62,
+     "configurations": {
+      "3d3 4p1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 217719.91,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0007,
+      "3d3 4p1": 0.0002,
+      "other": 0.9991
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 218024.67,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 218232.54,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 218367.19,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "3G",
+     "energy": 218661.21,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0003,
+      "3d3 4p1": 0.0002,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "3L",
+     "energy": 218910.51,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1L",
+     "energy": 219209.94,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 219328.53,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0104,
+      "other": 0.9895
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 219654.86,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0014,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 219755.42,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 219893.7,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0031,
+      "3d3 4p1": 0.0003,
+      "other": 0.9966
+     }
+    },
+    {
+     "term": "5G",
+     "energy": 220104.62,
+     "configurations": {
+      "3d3 4p1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1K",
+     "energy": 220114.09,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 220582.01,
+     "configurations": {
+      "3d2 4s1 4p1": 0.006,
+      "3d3 4p1": 0.0003,
+      "other": 0.9937
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 220594.43,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0933,
+      "3d3 4p1": 0.0003,
+      "other": 0.9064
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 220686.93,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0104,
+      "3d3 4p1": 0.0005,
+      "other": 0.9891
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 220770.22,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "3d3 4p1": 0.0003,
+      "other": 0.9986
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 221101.78,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "other": 0.9989
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 221673.18,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0032,
+      "3d3 4p1": 0.0007,
+      "other": 0.9961
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 222019.67,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "other": 0.9996
+     }
+    },
+    {
+     "term": "5F",
+     "energy": 222227.27,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 222635.76,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 225767.74,
+     "configurations": {
+      "3d2 4s1 4p1": 0.6176,
+      "3d3 4p1": 0.0009,
+      "other": 0.3815
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 226644.75,
+     "configurations": {
+      "3d3 4p1": 0.0004,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 228301.92,
+     "configurations": {
+      "3d2 4s1 4p1": 0.003,
+      "3d3 4p1": 0.0002,
+      "other": 0.9968
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 228524.62,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0022,
+      "other": 0.9977
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 231131.25,
+     "configurations": {
+      "3d2 4s1 4p1": 0.1797,
+      "3d3 4p1": 0.0018,
+      "other": 0.8185
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 234510.69,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 234897.26,
+     "configurations": {
+      "3d3 4p1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 234954.06,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 235109.46,
+     "configurations": {
+      "3d3 4p1": 0.0001,
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 235634.23,
+     "configurations": {
+      "3d2 4s1 4p1": 0.001,
+      "other": 0.999
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 235912.28,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0017,
+      "3d3 4p1": 0.0003,
+      "other": 0.998
+     }
+    },
+    {
+     "term": "3P",
+     "energy": 236007.06,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0003,
+      "3d3 4p1": 0.0002,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1F",
+     "energy": 236120.09,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0011,
+      "3d3 4p1": 0.0004,
+      "other": 0.9986
+     }
+    },
+    {
+     "term": "1D",
+     "energy": 236360.24,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0008,
+      "3d3 4p1": 0.0008,
+      "other": 0.9984
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 236411.15,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0018,
+      "3d3 4p1": 0.0001,
+      "other": 0.998
+     }
+    },
+    {
+     "term": "5P",
+     "energy": 236774.5,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 236850.0,
+     "configurations": {
+      "3d2 4s1 4p1": 0.001,
+      "other": 0.999
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 237761.88,
+     "configurations": {
+      "3d3 4p1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "5D",
+     "energy": 237786.18,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 240325.37,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0024,
+      "3d3 4p1": 0.0001,
+      "other": 0.9975
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 240576.75,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0013,
+      "3d3 4p1": 0.0001,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "5S",
+     "energy": 240966.32,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0003,
+      "other": 0.9997
+     }
+    },
+    {
+     "term": "1S",
+     "energy": 241517.01,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0005,
+      "3d3 4p1": 0.0003,
+      "other": 0.9993
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 242716.71,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0001,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3I",
+     "energy": 244307.65,
+     "configurations": {
+      "other": 1.0
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 245016.47,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0015,
+      "other": 0.9985
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 245679.41,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0052,
+      "other": 0.9947
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 245973.08,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0022,
+      "3d3 4p1": 0.0006,
+      "other": 0.9972
+     }
+    },
+    {
+     "term": "1I",
+     "energy": 246736.76,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 247240.69,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0037,
+      "3d3 4p1": 0.0008,
+      "other": 0.9956
+     }
+    },
+    {
+     "term": "3S",
+     "energy": 249044.19,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0059,
+      "3d3 4p1": 0.0025,
+      "other": 0.9916
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 250893.07,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0064,
+      "3d3 4p1": 0.0009,
+      "other": 0.9927
+     }
+    },
+    {
+     "term": "1G",
+     "energy": 255510.18,
+     "configurations": {
+      "3d3 4p1": 0.0002,
+      "other": 0.9998
+     }
+    },
+    {
+     "term": "3H",
+     "energy": 257565.7,
+     "configurations": {
+      "other": 0.9999
+     }
+    },
+    {
+     "term": "1H",
+     "energy": 258692.64,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0004,
+      "other": 0.9995
+     }
+    },
+    {
+     "term": "1P",
+     "energy": 261680.69,
+     "configurations": {
+      "3d2 4s1 4p1": 0.0059,
+      "3d3 4p1": 0.0004,
+      "other": 0.9937
+     }
+    }
+   ],
+   "missing": {
+    "terms": {
+     "1D": 1,
+     "3S": 1
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+energy,J,parity,configuration,term,confidence,alternative
+0.00,0,e,3d4,5D,certain,
+62.22,1,e,3d4,5D,certain,
+183.16,2,e,3d4,5D,certain,
+356.55,3,e,3d4,5D,certain,
+576.08,4,e,3d4,5D,certain,
+16771.36,0,e,3d4,3P,certain,
+17168.56,1,e,3d4,3P,certain,
+17273.70,4,e,3d4,3H,certain,
+17396.92,5,e,3d4,3H,certain,
+17530.65,6,e,3d4,3H,certain,
+17851.18,2,e,3d4,3P,certain,
+18451.84,2,e,3d4,3F,certain,
+18511.18,3,e,3d4,3F,certain,
+18583.39,4,e,3d4,3F,certain,
+20703.64,3,e,3d4,3G,certain,
+20852.95,4,e,3d4,3G,certain,
+20996.04,5,e,3d4,3G,certain,
+25138.87,4,e,3d4,1G,certain,
+25726.44,3,e,3d4,3D,certain,
+25780.94,2,e,3d4,3D,certain,
+25848.31,1,e,3d4,3D,certain,
+26014.89,6,e,3d4,1I,certain,
+27372.32,0,e,3d4,1S,probable,
+32151.99,2,e,3d4,1D,certain,
+37005.16,3,e,3d4,1F,certain,
+43286.71,4,e,3d4,3F,certain,
+43304.53,2,e,3d4,3F,uncertain,3d4 3P
+43322.17,3,e,3d4,3F,certain,
+43441.99,2,e,3d4,3P,uncertain,3d4 3F
+43916.59,1,e,3d4,3P,certain,
+44141.36,0,e,3d4,3P,certain,
+49492.46,1,e,3d3 4s,5F,certain,
+49628.25,2,e,3d3 4s,5F,certain,
+49768.65,4,e,3d4,1G,probable,3d3 4s 5F
+49828.91,3,e,3d3 4s,5F,certain,
+50091.17,4,e,3d3 4s,5F,probable,3d4 1G
+50410.06,5,e,3d3 4s,5F,certain,
+56651.37,2,e,3d3 4s,3F,certain,
+56993.08,3,e,3d3 4s,3F,certain,
+57423.40,4,e,3d3 4s,3F,certain,
+63045.74,1,e,3d3 4s,5P,certain,
+63174.30,2,e,3d3 4s,5P,certain,
+63421.92,3,e,3d3 4s,5P,certain,
+65763.21,2,e,3d4,1D,uncertain,3d3 4s 1D;3d3 4s 3P
+65892.38,3,e,3d3 4s,3G,certain,
+66030.01,4,e,3d3 4s,3G,certain,
+66225.09,5,e,3d3 4s,3G,certain,
+69601.50,0,e,3d3 4s,3P,probable,
+69659.74,4,e,3d3 4s,1G,probable,3d3 4s 3H
+69781.89,1,e,3d3 4s,3P,uncertain,3d3 4s 3D
+70191.01,2,e,3d3 4s,3P,uncertain,3d3 4s 3D
+70292.86,2,e,3d3 4s,3P,uncertain,3d3 4s 3D
+70345.56,1,e,3d3 4s,3P,uncertain,3d3 4s 3D
+70487.01,0,e,3d3 4s,3P,probable,
+70981.26,1,e,3d3 4s,3D,uncertain,3d3 4s 3P
+71323.06,3,e,3d3 4s,3D,certain,
+71323.27,2,e,3d3 4s,3D,uncertain,3d3 4s 3P
+71677.19,4,e,3d3 4s,3H,probable,3d3 4s 1G
+71737.56,5,e,3d3 4s,3H,certain,
+71870.17,6,e,3d3 4s,3H,certain,
+73881.54,1,e,3d3 4s,1P,probable,
+74788.88,2,e,3d3 4s,1D,probable,
+75351.63,5,e,3d3 4s,1H,certain,
+84374.12,4,e,3d3 4s,3F,certain,
+84484.76,3,e,3d3 4s,3F,certain,
+84572.53,2,e,3d3 4s,3F,certain,
+87770.68,3,e,3d3 4s,1F,probable,
+93766.21,2,o,3d3 4p,5G,certain,
+94029.99,3,o,3d3 4p,5G,certain,
+94376.29,4,o,3d3 4p,5G,certain,
+94801.70,5,o,3d3 4p,5G,certain,
+95306.09,6,o,3d3 4p,5G,certain,
+96149.25,1,o,3d3 4p,5F,uncertain,3d3 4p 5D;3d3 4p 3D
+96386.31,2,o,3d3 4p,5F,uncertain,3d3 4p 5D;3d3 4p 3D
+96693.97,0,o,3d3 4p,5D,certain,
+96714.04,3,o,3d3 4p,5F,uncertain,3d3 4p 5D;3d3 4p 3D
+96774.38,1,o,3d3 4p,5D,uncertain,3d3 4p 5F;3d3 4p 3D
+96922.02,2,o,3d3 4p,5D,uncertain,3d3 4p 5F;3d3 4p 3D
+97077.96,1,o,3d3 4p,3D,uncertain,3d3 4p 5D;3d3 4p 5F
+97098.28,4,o,3d3 4p,5F,uncertain,3d3 4p 5D
+97121.42,3,o,3d3 4p,5D,uncertain,3d3 4p 5F;3d3 4p 3D
+97306.59,2,o,3d3 4p,3D,uncertain,3d3 4p 5D;3d3 4p 5F
+97359.81,4,o,3d3 4p,5D,uncertain,3d3 4p 5F
+97619.48,5,o,3d3 4p,5F,certain,
+97683.99,3,o,3d3 4p,3D,uncertain,3d3 4p 5D;3d3 4p 5F
+99841.67,3,o,3d3 4p,3G,certain,
+100100.66,4,o,3d3 4p,3G,certain,
+100423.01,5,o,3d3 4p,3G,certain,
+101444.57,2,o,3d3 4p,3F,certain,
+101746.21,3,o,3d3 4p,3F,certain,
+102100.76,4,o,3d3 4p,3F,certain,
+102236.46,3,e,3d3 4s,3D,certain,
+102333.49,2,e,3d3 4s,3D,certain,
+102401.80,1,e,3d3 4s,3D,certain,
+105626.89,2,e,3d3 4s,1D,probable,
+108250.89,1,o,3d3 4p,5P,probable,
+108461.40,2,o,3d3 4p,5P,probable,
+108697.63,0,o,3d3 4p,5D,uncertain,3d3 4p 3P
+108795.84,3,o,3d3 4p,5P,probable,
+108864.98,1,o,3d3 4p,5D,uncertain,3d3 4p 3P;3d3 4p 5P
+108972.90,2,o,3d3 4p,5D,uncertain,3d3 4p 3P;3d3 4p 5P
+109458.11,0,o,3d3 4p,3P,uncertain,3d3 4p 5D
+109534.25,4,o,3d3 4p,3H,uncertain,3d3 4p 5D
+109570.62,1,o,3d3 4p,3P,uncertain,3d3 4p 5D;3d3 4p 5P
+109570.89,2,o,3d3 4p,3P,uncertain,3d3 4p 5D;3d3 4p 5P
+109722.79,3,o,3d3 4p,5D,probable,
+109944.98,5,o,3d3 4p,3H,probable,
+110154.89,4,o,3d3 4p,5D,uncertain,3d3 4p 3H
+110507.18,6,o,3d3 4p,3H,probable,
+111376.09,3,o,3d3 4p,3G,probable,
+111644.76,4,o,3d3 4p,3G,probable,
+111856.97,5,o,3d3 4p,3G,probable,
+112372.88,4,o,3d3 4p,3F,uncertain,3d3 4p 1G;3d3 4p 3G
+112399.84,2,o,3d3 4p,3F,uncertain,3d3 4p 5S
+112467.01,3,o,3d3 4p,3F,probable,3d3 4p 3G
+113115.21,4,o,3d3 4p,1G,uncertain,3d3 4p 3F;3d3 4p 3G
+113328.80,3,o,3d3 4p,1F,probable,
+113357.04,2,o,3d3 4p,5S,uncertain,3d3 4p 3F
+113419.93,5,o,3d3 4p,1H,probable,
+113767.13,2,o,3d3 4p,1D,uncertain,3d3 4p 3P;3d3 4p 3F
+113861.47,0,o,3d3 4p,3P,uncertain,3d3 4p 1S
+113899.43,1,o,3d3 4p,3P,probable,
+114599.14,2,o,3d3 4p,3P,uncertain,3d3 4p 1D;3d3 4p 3D
+114716.79,1,o,3d3 4p,3D,probable,
+115182.15,2,o,3d3 4p,3D,uncertain,3d3 4p 3P;3d3 4p 1D
+115554.28,3,o,3d3 4p,3D,probable,
+115571.96,4,o,3d3 4p,3H,probable,
+115670.74,5,o,3d3 4p,3H,probable,
+115844.58,6,o,3d3 4p,3H,probable,
+116372.92,1,o,3d3 4p,3D,uncertain,3d3 4p 3S;3d3 4p 1P
+116391.66,2,o,3d3 4p,3D,uncertain,3d3 4p 3F
+116451.19,1,o,3d3 4p,3S,uncertain,3d3 4p 1P;3d3 4p 3D
+116532.95,3,o,3d3 4p,3D,uncertain,3d3 4p 3F
+116774.00,1,o,3d3 4p,1P,uncertain,3d3 4p 3S;3d3 4p 3D
+116782.05,2,o,3d3 4p,3F,uncertain,3d3 4p 3D
+116969.09,3,o,3d3 4p,3F,uncertain,3d3 4p 3D
+117101.58,4,o,3d3 4p,3F,probable,
+117145.85,5,o,3d3 4p,3I,probable,
+117488.95,6,o,3d3 4p,3I,probable,
+117923.89,7,o,3d3 4p,3I,certain,
+118165.15,1,o,3d3 4p,3D,probable,
+118422.99,2,o,3d3 4p,3D,probable,
+118599.11,3,o,3d3 4p,3D,probable,
+118900.53,4,o,3d3 4p,1G,probable,
+119421.42,2,o,3d3 4p,3P,probable,
+119489.02,1,o,3d3 4p,3P,probable,
+119612.80,5,o,3d3 4p,1H,probable,
+119625.62,0,o,3d3 4p,3P,probable,
+119846.47,3,o,3d3 4p,1F,probable,
+120432.99,6,o,3d3 4p,1I,probable,
+120700.27,5,o,3d3 4p,3G,probable,
+120749.55,4,o,3d3 4p,3G,probable,
+120767.26,3,o,3d3 4p,3G,probable,
+121446.77,1,o,3d3 4p,3S,probable,
+122396.49,1,o,3d3 4p,1P,probable,
+123105.84,2,o,3d3 4p,1D,probable,
+128754.62,2,o,3d3 4p,3F,probable,
+128784.13,3,o,3d3 4p,3F,probable,
+128850.49,4,o,3d3 4p,3F,probable,
+131116.36,3,o,3d3 4p,3G,probable,
+131265.66,4,o,3d3 4p,3G,probable,
+131450.16,5,o,3d3 4p,3G,probable,
+132070.71,2,o,3d3 4p,1D,uncertain,3d3 4p 3D
+132117.50,3,o,3d3 4p,3D,probable,
+132499.78,2,o,3d3 4p,3D,uncertain,3d3 4p 1D
+132734.22,1,o,3d3 4p,3D,probable,
+133969.57,4,o,3d3 4p,1G,probable,
+134887.54,3,o,3d3 4p,1F,probable,

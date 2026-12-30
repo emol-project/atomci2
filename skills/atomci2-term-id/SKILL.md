@@ -19,6 +19,9 @@ Read before starting:
   what each level of calculation is good for, and its measured accuracy.
 - `references/identification.md` — the identification procedure and the
   report.
+- `references/matching.md` — matching the computed levels to the measured
+  ones with the scripts in `scripts/`: anchors, checks, confidence, answer
+  file and report table.
 - `references/beyond_standard.md` — only when the request is outside the
   standard range below.
 
@@ -131,7 +134,23 @@ failed): follow the hint; do not edit the scripts to get past an error.
 
 ## 4. Identify and report
 
-Follow `references/identification.md`. In short: group the measured levels
+Follow `references/identification.md` for the physics and
+`references/matching.md` for the steps and the scripts:
+
+1. Anchors: one term per configuration whose J pattern alone identifies it,
+   or levels the user gave as identified (`scripts/example_anchors.json`).
+2. `scripts/match_levels.py`: one shift per configuration and an optimal
+   assignment per (parity, J); once for the main run (`--fine`) and once for
+   the second orbital set (`--mode ls`).
+3. `scripts/check_assign.py --other ... --apply-swaps`: offset consistency,
+   interval rule, proposed swaps, orbital-set differences, and a draft with
+   proposed confidences. Review every level of the draft (matching.md §6):
+   the rules propose, you decide.
+4. `scripts/make_answer.py` writes the answer file and prints the counts
+   for the report (never count by hand); `scripts/make_table.py` writes the
+   per-level table.
+
+In short: group the measured levels
 into terms by J and spacing; give each term a configuration from the level-0
 fine-structure pattern (interval ratios, regular or inverted), g_J and the
 configuration weights of level 1; order

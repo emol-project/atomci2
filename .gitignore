@@ -91,3 +91,4 @@ __pycache__/
 # Editor and OS files
 .DS_Store
 ._*
+skills/atomci2-term-id/benchmarks/*/out/

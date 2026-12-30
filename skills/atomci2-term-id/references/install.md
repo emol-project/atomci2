@@ -29,6 +29,8 @@ make -C c                                    # the C tools: acfs, acatsp, nfte_d
                                              # (macOS: Apple clang builds them on one thread;
                                              #  make -C c CC=gcc-16 for OpenMP)
 ```
+Run the top-level `make` without `-j`: a parallel build can stop with `Makefile:49: all Error 2`
+(seen with `make -j4` on Debian 13); the sequential build then works.
 
 The releases up to ATOMCI2 1.1.2 need a workaround on macOS for the C tools (fixed in 1.2.0):
 ```sh

@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "tool": "atomci_id",
+ "steps": [
+  {
+   "step": "tape",
+   "atomci_id": "0.3",
+   "repository": null,
+   "time": "2026-12-30T09:32:58+0900",
+   "wall_s": 0.55,
+   "argv": [
+    "tape",
+    "--z",
+    "24",
+    "--basis",
+    "cr.bas",
+    "--orbitals",
+    "cr2b",
+    "--dir",
+    "run2"
+   ],
+   "args": {
+    "cmd": "tape",
+    "z": 24.0,
+    "basis": "cr.bas",
+    "orbitals": "cr2b",
+    "dir": "run2"
+   },
+   "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "omp_num_threads": "2",
+    "python": "3.13.5"
+   },
+   "basis_sha256": "68c2d27e9eabe0ead3b06c2796044ecedaf7fcbf244e0989ea8aa9011b5392a9",
+   "orbitals_sha256": "5cf35b6215598025284e4e89f21a4f75ec600f76facc826318aa76d4ec5c3952",
+   "nbf": [
+    10,
+    8,
+    6,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "step": "configs",
+   "atomci_id": "0.3",
+   "repository": null,
+   "time": "2026-12-30T09:32:58+0900",
+   "wall_s": 0.06,
+   "argv": [
+    "configs",
+    "--dir",
+    "run2",
+    "--config",
+    "[Ar] 3d4",
+    "--config",
+    "[Ar] 3d3 4s1",
+    "--config",
+    "[Ar] 3d2 4s2",
+    "--config",
+    "[Ar] 3d3 4p1",
+    "--config",
+    "[Ar] 3d2 4s1 4p1"
+   ],
+   "args": {
+    "cmd": "configs",
+    "dir": "run2",
+    "config": [
+     "[Ar] 3d4",
+     "[Ar] 3d3 4s1",
+     "[Ar] 3d2 4s2",
+     "[Ar] 3d3 4p1",
+     "[Ar] 3d2 4s1 4p1"
+    ],
+    "maxh": 4,
+    "kd": 99,
+    "add": null,
+    "add_file": null
+   },
+   "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "omp_num_threads": "2",
+    "python": "3.13.5"
+   }
+  },
+  {
+   "step": "run",
+   "atomci_id": "0.3",
+   "repository": null,
+   "time": "2026-12-30T09:37:22+0900",
+   "wall_s": 264.03,
+   "argv": [
+    "run",
+    "--dir",
+    "run2",
+    "--level",
+    "1"
+   ],
+   "args": {
+    "cmd": "run",
+    "dir": "run2",
+    "level": 1,
+    "fine": false,
+    "fine_parity": "both",
+    "e1": false,
+    "nlev": null,
+    "nlev_fine": null,
+    "emax": null
+   },
+   "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpus": 4,
+    "omp_num_threads": "2",
+    "python": "3.13.5"
+   },
+   "acfs": [
+    "ATOMCI2 1.2.0, commit unknown"
+   ]
+  }
+ ]
+}

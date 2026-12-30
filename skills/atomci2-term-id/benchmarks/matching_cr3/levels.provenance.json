@@ -1,0 +1,8 @@
+{
+ "file": "levels.txt",
+ "sha256": "e3746cfa1c2d43f9518b63d91f55a2a6efd467a41c90f5ad02afccfc47838cb8",
+ "copied_from": "the unlabelled level list of the Cr III agent test of 2026-12-30 (energy, J, parity of the NIST ASD Cr III levels; configuration and term labels removed); the source line was added for the release",
+ "citation": "A. Kramida, Yu. Ralchenko, J. Reader, and NIST ASD Team, NIST Atomic Spectra Database, https://physics.nist.gov/asd, doi:10.18434/T4W30F; Cr III levels",
+ "retrieval_date": "not recorded",
+ "copied": "2026-12-30"
+}
