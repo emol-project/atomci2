@@ -143,3 +143,8 @@ Fifth test 2026-11-23 on V II, end to end on Debian 13 (127 levels of 3d⁴, 3d�
 labels between 3d⁴ and 3d³4s terms of the same LS (14 levels; six marked probable) and mixed 3d³4p
 pairs; 24 of 26 had the right alternative. Rule above (configuration labels) and the configuration
 weights in level 1 come from this test.
+
+Sixth test 2026-12-30 on Cr III, end to end with ATOMCI2 1.2.0 (166 levels of 3d⁴, 3d³4s, 3d³4p below
+135 000 cm⁻¹): 157/166; certain 65/65, probable 58/58, uncertain 34/43, the nine misses mixed 3d³4p levels
+with the right alternative. The same model without any calculation: 141, 146 and 139 of 166. So agreement
+with what you remember is no evidence: base each label and its confidence on the calculation.

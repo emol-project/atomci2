@@ -35,3 +35,20 @@ answered, and what changed in the skill or the tools because of it. Add to it af
    which is the default when the choice is not asked; the rule says to ask: still to be enforced.
 7. Reported, not asked: `heff/basis/v.bas` is TZP; the doctor's speed file was not saved in the
    sandbox; level-1 roots had to be labelled with its own scripts. All three fixed in the tools.
+
+## Cr III with the frozen skill, agent with project knowledge (2026-12-29)
+1. Configurations: 3d⁴, 3d³4s, 3d³4p proposed, with a check whether 3d²4s² falls into the range.
+   No answer; the proposal was used and said so.
+2. Not asked: anchors; shift only or shift and scale (the default, shift only, was announced).
+3. The odd `--fine` was estimated at 31 min, just above the limit for asking. The agent had said that it
+   would ask, then ran it without asking, with a 30 min time limit, because the even run had taken a third
+   of its estimate (it took 20 min). By the rule it should have asked.
+
+## Test 6: Cr III, ATOMCI2 1.2.0 (2026-12-30)
+1. Anchors, and configurations with a proposal: even 3d⁴, 3d³4s, 3d²4s²; odd 3d³4p, 3d²4s4p (one message,
+   before any calculation). User: no anchors; the proposal.
+2. After level 1: run `--fine`? Even about 25 min, odd about 76 min, with the range; it said which groups
+   need it. User: both parities. (Both together took 1 h 43 min, the estimate was 1 h 41 min.)
+3. In the same message: shift only, or shift and scale. User: shift only, with the scaled fit beside it.
+- No change was needed because of the questions. The agent had to write its own matching script; the
+  scripts of 1.2.1 come from it.

@@ -1,0 +1,3 @@
+# GitHub language statistics (Linguist): .fpl is Fortran, .bas files are basis sets, not BASIC
+*.fpl linguist-language=Fortran
+*.bas linguist-detectable=false

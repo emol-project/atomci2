@@ -127,8 +127,8 @@ to configurations and LS terms. Every assignment comes with a confidence (*certa
 asks you before long calculations and before choices that are yours to make, and keeps a record of each
 calculation (`run.json`) so it can be reproduced.
 
-The tests below were run with Claude Code (Claude Opus 5.5 in the three tests where the agent did
-everything itself), on Intel macOS 14 and Debian 13. Apple Silicon has not been tested. The skill is plain
+The tests below were run with Claude Code (Claude Opus 5.5 in the four tests where the agent did
+everything itself); the programs ran on Intel macOS 14 and Debian 13. Apple Silicon has not been tested. The skill is plain
 Markdown, and `AGENTS.md` at the top of the repository points to it, so other coding agents that read
 `AGENTS.md` (Codex, for example) can probably use it as well; this has not been tested.
 
@@ -138,8 +138,27 @@ Markdown, and `AGENTS.md` at the top of the repository points to it, so other co
 are distinctive. In five tests against NIST (356 levels of Ti II, Ti III, V II, V III, Mn IV), every one
 of the 157 levels the agent marked *certain* was right, and 111 of 119 marked *probable*. Read this with
 two cautions. The agent was not given the labels and had no web access, but the NIST labels are public
-and the underlying model may have met them in training. And 157 of 157 limits the error rate of
-*certain* to about 2 %, not to zero.
+and the underlying model may have met them in training: see the control below. And 157 of 157 limits
+the error rate of *certain* to about 2 %, not to zero.
+
+**How much of this is the calculation?** In a sixth test (Cr III, ATOMCI2 1.2.0; 166 levels with a NIST
+term) the same levels were also given, three times, to the same model without any calculation: it was
+to use what it remembered and what it knew of atomic structure.
+
+| agree with NIST | all | 3d⁴, 3d³4s | 3d³4p | *certain* | *probable* | *uncertain* |
+|---|---|---|---|---|---|---|
+| with ATOMCI2 | 157 / 166 | 71 / 71 | 86 / 95 | 65 / 65 | 58 / 58 | 34 / 43 |
+| no calculation, run 1 | 141 / 166 | 71 / 71 | 70 / 95 | 5 / 5 | 68 / 68 | 68 / 93 |
+| no calculation, run 2 | 146 / 166 | 71 / 71 | 75 / 95 | 8 / 8 | 64 / 68 | 74 / 90 |
+| no calculation, run 3 | 139 / 166 | 71 / 71 | 68 / 95 | 6 / 6 | 58 / 62 | 75 / 98 |
+
+So the model alone reaches about 85 % on this well-studied ion, and for 3d⁴ and 3d³4s the agreement
+with NIST says nothing about the calculation. What the calculation added is in 3d³4p: 11 to 18 more
+levels right, and no level wrong that a run without it had right. It also gave more labels that can be
+trusted: all 123 levels marked *certain* or *probable* were right, against 73, 72 and 64 right of 73, 76
+and 68. This is one ion. No control was made for the five earlier tests, so an unknown part of their
+agreement is memory or general knowledge, and a spectrum that has never been published has not been
+tested.
 
 **Not decidable from the calculation alone — the agent says so:**
 - **Strongly mixed levels.** When two or three LS terms of the same J lie within a few hundred cm⁻¹,
@@ -153,18 +172,22 @@ and the underlying model may have met them in training. And 157 of 157 limits th
   configurations relative to each other are worse. Assignments are made from patterns, never from
   positions alone.
 
-In the tests, 36 of the 356 assignments disagreed with NIST, all in the first two cases above; the agent
+In the first five tests, 36 of the 356 assignments disagreed with NIST, all in the first two cases above; the agent
 had marked 28 of them *uncertain* and 8 *probable*, and gave the NIST label as the alternative for 32.
-The skill was revised after each test, so the numbers are those of the tests as they were run; the
-present rules have not been tested again as a whole. After the tests `atomci_id` was also corrected:
-with spin–orbit it could leave out upper levels without a message; it now takes the number of levels
-from the configurations and names those it did not find. What the agents got wrong and what they asked is
-recorded in `skills/atomci2-term-id/benchmarks/`.
+In the sixth, all 9 were *uncertain* 3d³4p levels with the NIST term among the alternatives.
+The skill was revised after each of the five tests, so their numbers are those of the tests as they were
+run. The sixth used the rules of 1.2.0, which are still the present ones; the matching scripts added in
+1.2.1 were made after it and have not been used by a fresh agent in a test. The rules were also applied
+to Cr III by an agent that had access to the developers' notes (161 of 166 agree); that run is reported
+separately and not counted. What the agents got wrong and what they asked is recorded in
+`skills/atomci2-term-id/benchmarks/`.
 
 **Outside the tested range** — neutral atoms, Rydberg series, 4d/5d/4f elements, precise positions,
 hyperfine structure — the skill tells the agent to say so and not to report anything as certain.
 E1 lines are computed at the simplest level: in V III and Ti III, 54 of 61 transition probabilities
 were within a factor 2 of the measured ones (themselves of NIST accuracy class D, ±50 %).
+
+The first five tests together:
 
 | agent's confidence | levels | agree with NIST |
 |---|---|---|
@@ -181,6 +204,7 @@ were within a factor 2 of the measured ones (themselves of NIST accuracy class D
 | Ti III, agent installs and computes everything (macOS) | 26 | 22 | 21 / 21 | 1 / 3 | 0 / 2 |
 | Mn IV, agent installs and computes everything (Debian) | 89 | 87 | 47 / 47 | 25 / 25 | 15 / 17 |
 | V II, agent installs and computes everything (Debian) | 127 | 101 | 27 / 27 | 41 / 47 | 33 / 53 |
+| Cr III, agent installs and computes everything (Debian); not in the sums above | 166 | 157 | 65 / 65 | 58 / 58 | 34 / 43 |
 
 </details>
 

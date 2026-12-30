@@ -166,5 +166,6 @@ the identification an agent had made and reviewed by hand from the same calculat
   pair of 3d4) and three from the interval rule (5F/1G, 5D/3H and 5S/3F pairs);
 - they rejected one swap, which would have inverted a 3D term.
 
-That identification has not been compared with published labels, so this validates the scripts
-against careful manual work, not the identification itself.
+The identification was later compared with the NIST labels (test 6 in `../benchmarks/results.md`): 157 of
+166 agree, the 9 others were marked uncertain, and the 8 levels of the four corrections agree. The scripts
+were written from this case and have not been tested on another ion.

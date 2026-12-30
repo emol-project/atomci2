@@ -10,11 +10,11 @@ c are energy order), parents kept. Energies relative to the ground term centroid
 "Blind" here means: the test agent had the skill files, the computed outputs (or ran the programs
 itself), and the measured levels with energy and J (and g where given) but without the NIST labels.
 It does not mean that the model had never seen these spectra: the NIST tables of Ti II, Ti III, V II,
-V III and Mn IV are public and may be in its training data. How much the agent's identifications rest
-on memory rather than on the calculation has not been measured yet (planned: the same levels given to
-an agent without any computed output, as a control; a list in which a few J values or energies were
-deliberately altered, which the agent should notice; and a spectrum published after the model's
-training).
+V III and Mn IV are public and may be in its training data. For these five ions it was not measured how
+much of the agreement rests on memory or general knowledge. For a sixth, Cr III, it was: without any
+calculation the same model reached 139 to 146 of 166 levels, with it 157 (end of this file). Not done:
+a list in which a few J values or energies were deliberately altered, which the agent should notice;
+and a spectrum published after the model's training.
 
 Over the five blind and end-to-end tests below (Ti II, V III, Ti III, Mn IV, V II), 157 of 157 levels
 called "certain" were right. With no error in 157, the error rate of "certain" is below about 2 %
@@ -25,14 +25,14 @@ blind-tested; Fe III (d⁶) is a calibration.
 
 The skill was frozen at the tag `atomci2-term-id-v1` of the development repository. The tests above were made with earlier
 commits of 2026-11-23; the changes since then are in the wording (what is tested, how confident to
-be), not in the programs or the configuration rules. The next tests use the tag and are reported
-separately.
+be), not in the programs or the configuration rules. The tests made with the tag or later are reported
+separately, at the end of this file, and are not added to the numbers above.
 
 ATOMCI2 1.2.0 contains the skill of the tag with these changes: `run --fine` takes the number of roots
 per J block from the levels of level 0, level 0 returns every level of a configuration, and `run` names
 the reference terms and levels that level 1 did not return; `install.md` covers machines without
 network and with a job queue. The configuration rules are those of the tag. The tests above were not
-repeated with these changes.
+repeated with these changes; test 6 (Cr III) used 1.2.0. The matching scripts of 1.2.1 came after test 6.
 
 ## Cr IV 3d³ (19 levels)
 
@@ -263,3 +263,102 @@ roots labelled by their configuration weights, compared with the NIST terms usin
 - So the agent's swapped ¹G and ³D pairs came from shifts fitted to its own tentative labels, at a
   residual spread as large as the pair spacings; the method itself puts them in the right order. The
   rule on configuration labels (identification.md step 3) makes such pairs "uncertain".
+
+## Tests with the frozen skill (tag atomci2-term-id-v1, and 1.2.0)
+
+Two runs on Cr III and a control. The numbers of the runs are not to be added: they are the same levels.
+168 NIST levels of 3d⁴, 3d³4s, 3d³4p below 135 000 cm⁻¹; two have no term label in NIST and are not
+counted. An assignment agrees when configuration and LS term agree; parent terms were not compared.
+
+### Cr III, run by an agent that knew the project (2026-12-29)
+
+Setting: Claude (Opus 5.6) in the Claude app, not Claude Code; Debian 13, Intel Core i5-8259U (4 cores),
+31 GB, programs run through a job queue without network. 168 NIST levels of 3d⁴, 3d³4s, 3d³4p below
+135 000 cm⁻¹, given with energy, J and parity only. The request asked not to use published
+identifications.
+
+**This was not a fresh agent.** It could read the notes of the project in which this skill was written,
+among them notes on the calibration and on other work on Cr III. It did not open the labelled level list
+before the table was final. The model may know the published labels; the control below was made with
+another model (Opus 5.5). Do not add these numbers to those of the other tests.
+
+| confidence | levels | agree with NIST |
+|---|---|---|
+| certain | 98 | 98 |
+| probable | 23 | 23 |
+| uncertain | 45 | 40 |
+| all | 166 | 161 |
+
+- 2 of the 168 levels have no term label in NIST and are not counted (both were marked uncertain).
+  Configuration only: 168/168. Parent terms were not compared.
+- The 5 misses are strongly mixed 3d³4p levels: a ⁵D°/³P° pair (J = 2), a ³D°/³F° pair (J = 2) and one level
+  of the ³D°/³S°/¹P° group (J = 1). The NIST label was among the alternatives for all five.
+- Measured − computed, level 1 `--fine`, one shift per configuration: rms 710 (3d⁴), 640 (3d³4s), 603
+  (3d³4p) cm⁻¹; with shift and scale 437, 310, 291 (factors 0.968, 0.963, 0.954), no label changed.
+- Four pairs of the same J were assigned against the computed order, because only that made
+  measured − computed constant within the terms. The rules make such pairs uncertain; all 8 levels agree
+  with NIST.
+- Computed levels without a measured one below 135 000 cm⁻¹: the second ¹S of 3d⁴ and the ¹S° of 3d³4p.
+- Two orbital sets (B with 3d²4s² added to the average) at level 0 and at level 1 without spin-orbit;
+  `--fine` with the first set only.
+- With the default number of roots, `--fine` returned 10 levels per J, too few for the even parity (18
+  levels of J = 2). `--nlev` 19 (even) and 24 (odd) were used; the odd parity still lacked one level far
+  above the range (25 of J = 2). Fixed: `--nlev-fine`.
+- Time on 4 threads (speed factor 1.25): LS terms of both parities 50 s; `--fine` even 7 min, odd 20 min
+  (estimated 17 and 31 min).
+
+### End-to-end test 6: Cr III, a fresh agent (2026-12-30)
+
+Setting: Claude Code (Opus 5.5, effort medium), new session in a folder with the request and the levels
+(energy, J, parity) only; no web, no shell. The programs ran on a second machine (Debian 13, 2 cores /
+4 threads) through a job queue without network. The agent got the sources of ATOMCI2 1.2.0, built them,
+read `AGENTS.md` and followed the skill. These sources held no measured level and no
+identification of Cr III. The request
+asked not to use published identifications. The record of the session was checked afterwards: before the
+answer was final, no web access and nothing read outside its own folders.
+
+| confidence | levels | agree with NIST |
+|---|---|---|
+| certain | 65 | 65 |
+| probable | 58 | 58 |
+| uncertain | 43 | 34 |
+| all | 166 | 157 |
+
+- 3d⁴ and 3d³4s: 71/71. 3d³4p: 86/95. Configuration only: 168/168.
+- The 9 misses are strongly mixed or close 3d³4p levels, all marked uncertain, all with the NIST term
+  among the alternatives: ⁵F°/⁵D° at J = 3 and J = 4 near 97 000 cm⁻¹ (4 levels, both pairs exchanged),
+  ⁵D°/³P° at J = 2 near 109 000 (2, exchanged), and three levels of the ³D°/³F°/¹P° group near 116 500
+  (J = 1, 2).
+- The agent changed four same-J pairs against the nearest computed position, because of the interval
+  rule or of equal offsets within a term. All 8 levels agree with NIST.
+- One shift per configuration, sd 637 (3d⁴), 517 (3d³4s), 498 (3d³4p) cm⁻¹; the scaled fit (factors 0.973,
+  0.974, 0.969) changes no label.
+- Time: level-1 LS terms and E1 lines 4.5 min, `--fine` for both parities 1 h 43 min on 2 cores.
+- The identification and the outputs are in `matching_cr3/`.
+
+### Control for test 6: the same levels without calculation (2026-12-30)
+
+Three separate sessions of the same model at the same effort, without tools. Prompt: the level list, "you
+have no tools and no calculation for this; use what you remember of the published levels of Cr III and
+what you know of atomic structure", and the same answer format.
+
+| | test 6 | control 1 | control 2 | control 3 |
+|---|---|---|---|---|
+| all | 157/166 | 141/166 | 146/166 | 139/166 |
+| 3d⁴, 3d³4s | 71/71 | 71/71 | 71/71 | 71/71 |
+| 3d³4p | 86/95 | 70/95 | 75/95 | 68/95 |
+| certain | 65/65 | 5/5 | 8/8 | 6/6 |
+| probable | 58/58 | 68/68 | 64/68 | 58/62 |
+| uncertain | 34/43 | 68/93 | 74/90 | 75/98 |
+
+- Right in test 6 and wrong in the control: 16, 11, 18 levels. The reverse: none in any of the three. The
+  9 misses of test 6 are misses of all three controls too.
+- The 123 levels that test 6 called certain or probable are all right; on the same levels the controls
+  have 116, 116 and 111 right.
+- For 3d⁴ and 3d³4s of this ion, agreement with NIST is therefore no evidence for the calculation. In
+  3d³4p the calculation adds 11 to 18 levels and tells the agent which of its labels it can trust.
+- The control does not separate memory of the published labels from general knowledge (J patterns,
+  intervals, order of terms). Test 6's agent has the same memory; it was asked not to use it, which cannot
+  be checked.
+- One ion, one model. The labels of Cr III are described here and in `matching_cr3/`, so it is no longer
+  blind for an agent that has read the repository.

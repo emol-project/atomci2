@@ -74,12 +74,15 @@ in that sense (see `../results.md`).
 
 `expected/answer.csv` is the identification an agent (Claude, Opus 5.5) made from this calculation
 on 2026-12-30, without published identifications and without web access, and then reviewed level by
-level. It has **not** been compared with published labels.
+level. It was compared with the NIST labels only after it was final (test 6 in `../results.md`): of the
+166 levels that have a NIST term, 157 agree in configuration and LS term; certain 65/65, probable 58/58,
+uncertain 34/43. The file was not changed after the comparison, so it still has the 9 labels that differ
+from NIST, all marked uncertain. It is not a list of the accepted labels of Cr III.
 
-So this benchmark checks that the scripts and a repeated calculation reproduce that identification.
-It does not check that the identification is right. A comparison with the published Cr III labels
-would turn it into a blind test; after that, Cr III is no longer blind for an agent that has read the
-repository.
+So this benchmark checks that the scripts and a repeated calculation reproduce that identification. It
+does not test the scripts on new data: they were written from this case. The same model without any
+calculation reaches 139 to 146 of the 166 levels (the control in `../results.md`), and Cr III is no longer
+blind for an agent that has read the repository.
 
 Counts (reviewed): even 3d⁴ 33, 3d³4s 38; odd 3d³4p 97; certain 65, probable 58, uncertain 45.
 Computed in range but not observed: 3d⁴ ¹S (second), J = 0, near 86 600 cm⁻¹, and 3d³4p ¹S, J = 0,

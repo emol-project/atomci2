@@ -1,5 +1,32 @@
 # Changes
 
+## 1.2.2
+
+The test of the agent skill on Cr III and a control without calculation. The
+programs (Fortran ATOMCI, C tools, `scripts/cahf`, `heff/`), the skill's scripts
+and its rules are as in 1.2.1.
+
+### New
+
+- README.md and `skills/atomci2-term-id/benchmarks/results.md`: a fresh agent
+  with ATOMCI2 1.2.0 agrees with NIST for 157 of 166 levels of Cr III (certain
+  65 of 65, probable 58 of 58). The same model without any calculation agrees
+  for 141, 146 and 139 in three runs, so part of the agreement in all tests of
+  the skill is memory or general knowledge; README.md now says how much. A
+  second run on Cr III, by an agent that knew the project, is reported
+  separately.
+
+### Changed and corrected
+
+- `benchmarks/matching_cr3/README.md`, `references/matching.md`: the expected
+  identification has now been compared with the NIST labels. The file itself is
+  unchanged.
+- `cahf.py`, `atomci_id.py` and `bse2atomci.py` in `scripts/cahf` are executable
+  again (1.2.0 and 1.2.1 had them without the execute bit; the copies made by
+  `make install` were not affected).
+- `.gitattributes`: GitHub counts `.fpl` as Fortran and leaves out the basis
+  files `.bas`.
+
 ## 1.2.1
 
 The agent skill gets the step from computed to measured levels. The programs
